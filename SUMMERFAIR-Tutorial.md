@@ -1,19 +1,24 @@
 
-##### Table of Contents  
-[Prerequisites](#Prerequisites)  
-[Data preprocessing](#Data preprocessing)  
-[Mapping file](#Mapping file)  
-[Create semantically annotated dataset](#Create semantically annotated dataset)
-
-
 Mapping file allows us to populate ontology schema with instances (data from the transmission datasets). Each column of the data set represents a property of an ontology schema class. Mapping file is in the [yaml format](https://en.wikipedia.org/wiki/YAML).  
 
 Research has to fill in the mapping file: for existing property of the ontology after the colon (:) specify the column name. The template of the file is located in [mapping_file.yaml](../bloob/master/src/create_ontology/map_ontology/mapping_file.yml). 
 
+##### Table of Contents  
+[Prerequisites](#Prerequisites)
 
-##Prerequisites
+[Data preprocessing](#Datapreprocessing) 
 
-###Docker 
+[Mapping file](#Mappingfile)  
+
+[Create semantically annotated dataset](#Createsemanticallyannotateddataset)
+
+
+
+
+
+## Prerequisites
+
+### Docker 
 
 To create the mapping file research need to run [Docker](https://en.wikipedia.org/wiki/Docker_(software)). We use Docker to package our application and install for research all the necessary software and libraries. Researcher do not need to install Python, R, etc., instead only Docker is used. 
 
@@ -22,7 +27,7 @@ Installation instructions depends on the operating system and can be found [here
 
 
 
-##Data preprocessing 
+## Data preprocessing 
 
 Before running the application, the dataset should be in the right format.  
 
@@ -80,7 +85,7 @@ Should change to:
 | 12345  | 1  | 09:00 |  - | 1| 16:00 | +|
 
 
-##Mapping file
+## Mapping file
 Ontology schema has 4 main classes: Experiment, Measurement, Host and Environment. 
 
 In some cases, we can have multiple columns representing one property, for example multiple swab results. In the dataset the columns should have ordered number (swab1, swab2, .., swab16) and in the mapping file it can be represented as 'swab.&ast;' . The notation of '.&ast;' represents that there are multiple columns that fits that patter and it differs by natural ordered number.
@@ -88,7 +93,7 @@ In some cases, we can have multiple columns representing one property, for examp
 Measurement class represents any type of measurement during the experiment (swab sample, bootsock sample, weight of host or weight of swab). If in the dataset we have more than one type of Measurement, then in the mapping template we need to copy all its attributes of the Measurement class. See the example
 
 
-##Create semantically annotated dataset
+## Create semantically annotated dataset
 
 To populate our ontology schema with data from the dataset we need to exacute the following commands: 
 
@@ -105,6 +110,6 @@ To populate our ontology schema with data from the dataset we need to exacute th
 
 
 
-4.	Run the container. Note: here you need to pass arguments for the script (config (mapping script)  and dataset file (.csv or .xlsx))
-`docker run --name algorithm -v  $(pwd)/data:/map/data mapscript  --config mapping_file.yml --file  FILE_NAME_HERE`
+4.	Run the container. Note: here you need to pass arguments for the script (**--config** - mapping script and **--filename** - dataset file (.csv or .xlsx))
+`docker run --name algorithm -v  $(pwd)/data:/map/data mapscript  --config mapping_file.yml --filename  FILE_NAME_HERE`
 
