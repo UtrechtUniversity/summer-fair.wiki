@@ -1,7 +1,7 @@
 
 Mapping file allows us to populate ontology schema with instances (data from the transmission datasets). Each column of the data set represents a property of an ontology schema class. Mapping file is in the [yaml format](https://en.wikipedia.org/wiki/YAML).  
 
-Research has to fill in the mapping file: for existing property of the ontology after the colon (:) specify the column name. The template of the file is located in [mapping_file.yaml](../bloob/master/src/create_ontology/map_ontology/mapping_file.yml). 
+Research has to fill in the mapping file: for existing property of the ontology after the colon (:) specify the column name. The template of the file is located in [mapping_file.yaml](../bloob/mapping_script/src/create_ontology/map_ontology/mapping_file.yml). 
 
 ##### Table of Contents  
 [Prerequisites](#Prerequisites)
