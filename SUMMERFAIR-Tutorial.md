@@ -1,9 +1,10 @@
 
-Mapping file allows us to populate ontology schema with instances (data from the transmission datasets). Each column of the data set represents a property of an ontology schema class. Mapping file is in the [yaml format](https://en.wikipedia.org/wiki/YAML).  
-
-Research has to fill in the mapping file: for existing property of the ontology after the colon (:) specify the column name. The template of the file is located in [mapping_file.yaml](../blob/mapping_script/src/create_ontology/map_ontology/mapping_file.yml). 
-
 ##### Table of Contents  
+
+[Introduction](#Introduction)
+
+[Purpose of this tutorial](#Purpose of this tutorial)
+
 [Prerequisites](#Prerequisites)
 
 [Data preprocessing](#Datapreprocessing) 
@@ -13,12 +14,31 @@ Research has to fill in the mapping file: for existing property of the ontology 
 [Create semantically annotated dataset](#Createsemanticallyannotateddataset)
 
 
+## Introduction 
 
 
+Data of transmission of infections in animals and humans enables the quantification of crucial parameters, e.g. . Each dataset is often only a small set of observations. 
+In SUMMERFAIR project we reuse and combine existing data sets to increase precision and reduce the need for repetition of experiments.
+To reuse of transmission datasets by FAIR data principles, we developed a shared vocabulary (i.e. domain-ontology) and a workflow enabling reuse and combination of transmission data.
 
-## Prerequisites
+Ontology is a conceptualization of the domain of interest. In this tutorial we call ontology schema the ontology without actual experiment data. See the [graphic representation](../blob/master/docs/ontology/schema.png) of ontology schema  and the ontology schema in [turtle format](../blob/master/docs/ontology/trans_experiment.owl).
 
-### Docker 
+In order to transform the transmission dataset in .xlsx or .csv format to the ontology (semantically annotated dataset) we use the mappings. Mappings  are represented in [yaml format](https://en.wikipedia.org/wiki/YAML) and specify which property from ontology schema has a corresponding column header in the dataset.
+## Purpose of this tutorial
+
+In this tutorial we go through each step of our workflow: preprocess the dataset, fill in mapping file, create populated ontology, run the algorithm.
+
+This tutorial allows us to update the data format and make it reusable. We run the algorithm and get the aggregated result, which later we can combine with results from other research universities. 
+
+Research needs knowledge of basic work with terminal (command line), as `cd`, `cp` and specify path to the file based on the operating system. 
+
+### Prerequisites
+**Repository**
+
+Clone or download this repository
+
+**Docker**
+
 
 To create the mapping file research need to run [Docker](https://en.wikipedia.org/wiki/Docker_(software)). We use Docker to package our application and install for research all the necessary software and libraries. Researcher do not need to install Python, R, etc., instead only Docker is used. 
 
@@ -29,87 +49,58 @@ Installation instructions depends on the operating system and can be found [here
 
 ## Data preprocessing 
 
-Before running the application, the dataset should be in the right format.  
+The columns in the dataset will be mapped to concepts in the ontology. In order to perform this mapping the dataset should be in the right format.
 
-* All columns should have unique names:
+This implies that:
+- column headers have unique, meaningful names
+- column headers consist of a single row
+- preferably, single column headers are related to a single variable
+- if multiple column headers are related to a single variable, these should be a consecutive sequence
 
-
-| Animal_id | Sample1| Sample1|
-| ------------- | ------------- |---|
-| 12345  | +  | E.Coli |
-
-Should change to: 
-
-| Animal_id | Sample1| Sample1_pathogen|
-| ------------- | ------------- |---|
-| 12345  | +  | E.Coli |
-
-
-* Column names do not have any information,
-such as day of sampling 
-  
-| Animal_id | Sample1| Sample1|
-| ------------- | ------------- |---|
-|   | ExperimentDay  | 1|
-| 12345  | +  | E.Coli |
-
-Should change to: 
-
-| Animal_id |Sample1_day| Sample**1**| Sample**1**|
-| ------------- | ----| ------------- |---|
-| 12345 | 1 | +  | E.Coli | 
-
-
-* Column names do not have any information, such as day of sampling (Optional)
-
-| Animal_id | Sample**1**| Sample**1**|
-| ------------- | ------------- |---|
-| 12345  | +  | E.Coli |
-
-Should change to: 
-
-| Animal_id |Sample1_day| Sample**1**| Sample**1**|
-| ------------- | ----| ------------- |---|
-| 12345 | 1 | +  | E.Coli | 
-
-* If there is also hour of experiment (meaning we have 2 measurements per one day) the new additional columns should be added.
-
-| Animal_id |Sample1_09:00| Sample1_16:00|
-| ------------- | ----| ------------- |
-| 12345 | - | +  |
-
-Should change to: 
-
-| Animal_id | Sample1_day| Sample1_hour| Sample1_result | Sample2_day| Sample2_hour| Sample2_result|
-| ------------- | ------------- |---|  ------------- |---|  ------------- |---|
-| 12345  | 1  | 09:00 |  - | 1| 16:00 | +|
+The example files show how a [raw data set](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_original.xlsx) is converted to a [preprocessed data set](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_modified.xlsx).
 
 
 ## Mapping file
-Ontology schema has 4 main classes: Experiment, Measurement, Host and Environment. 
+The [ontology schema](../blob/mapping_script/src/create_ontology/map_ontology/trans_ont.owl) can be considered an empty data model.
+It comprises the main classes in the domain, the properties and the relations between these concepts
+The main classes in our ontology are Experiment, Measurement, Host and Environment.
 
-In some cases, we can have multiple columns representing one property, for example multiple swab results. In the dataset the columns should have ordered number (swab1, swab2, .., swab16) and in the mapping file it can be represented as 'swab.&ast;' . The notation of '.&ast;' represents that there are multiple columns that fits that patter and it differs by natural ordered number.
+The columns in the data set are mapped to the concepts in the ontology schema. 
+The mapping is specified in a yaml file, see the [example file](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_mapping.yml). 
+Note that in some cases, a consecutive sequence of columns can be mapped to one concept, for example multiple swab results. 
+In the mapping file this is expressed as '.&ast;' 
 
-Measurement class represents any type of measurement during the experiment (swab sample, bootsock sample, weight of host or weight of swab). If in the dataset we have more than one type of Measurement, then in the mapping template we need to copy all its attributes of the Measurement class. See the example
+The main class in the ontology is the Measurement class.
+It represents any type of measurement during the experiment (swab sample, bootsock sample, weight of host or weight of swab). 
+If the dataset contains more than one type of Measurement, then in the mapping template we need to copy all its attributes of the Measurement class. 
+See the [example](../blob/mapping_script/src/create_ontology/map_ontology/data/sample2_mapping.yml) for [dataset](../blob/mapping_script/src/create_ontology/map_ontology/data/sample2.xlsx).
 
 
 ## Create semantically annotated dataset
+The mapping file is used in a python script to automatically create instances and populate the ontology.
+The created instances are represented as RDF triples, i.e. semantically annotated data set, your  in the output folder.
+To run this process in a docker container follow these steps:
 
-To populate our ontology schema with data from the dataset we need to exacute the following commands: 
+* For mac/linux users just enter the commands in the terminal. 
+* For Windows: Press Windows+R to open the Run dialog box, and then type “powershell” in the text box
 
-*	For mac users just enter terminal. 
-*	For Windows: Press Windows+R to open the Run dialog box, and then type “powershell” in the text box
+1. Start docker *is this necessary?
 
+2. Go to the mapping folder
+```
+$ cd src/create_ontology/map_ontology
+```
+3. Build the image. This may take a wile
+```
+$ docker build -t mapscript .
+```
+4.	Run the container. Note: here you need to pass arguments for the script (**--config** - mapping file and **--filename** - dataset file (.csv or .xlsx))
 
-1.	Start docker 
-2.	Go to the  folder src/create_ontology/map_ontology
+```
+$ docker run --name algorithm -v  $(pwd)/data:/map/data mapscript  --config PATH_TO_MAP_FILE --filename  PATH_TO_DATA
 
-3.	Build the image:
-      `docker build -t mapscript .`
-        
+# Same command with paths to the example files
+$ docker run --name algorithm -v $(pwd)/data:/map/data mapscript --config result_new.yml --filename data_maldi_UU_2_updated.xlsx
 
-
-
-4.	Run the container. Note: here you need to pass arguments for the script (**--config** - mapping script and **--filename** - dataset file (.csv or .xlsx))
-`docker run --name algorithm -v  $(pwd)/data:/map/data mapscript  --config mapping_file.yml --filename  FILE_NAME_HERE`
+```
 
