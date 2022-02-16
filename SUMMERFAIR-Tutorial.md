@@ -3,7 +3,7 @@
 
 [Introduction](#Introduction)
 
-[Purpose of this tutorial](#Purpose of this tutorial)
+[Purpose of this tutorial](#Purposeofthistutorial)
 
 [Prerequisites](#Prerequisites)
 
@@ -13,6 +13,8 @@
 
 [Create semantically annotated dataset](#Createsemanticallyannotateddataset)
 
+[Local algorithm ](#Localalgorithm )
+
 
 ## Introduction 
 
@@ -21,7 +23,7 @@ Data of transmission of infections in animals and humans enables the quantificat
 In SUMMERFAIR project we reuse and combine existing data sets to increase precision and reduce the need for repetition of experiments.
 To reuse of transmission datasets by FAIR data principles, we developed a shared vocabulary (i.e. domain-ontology) and a workflow enabling reuse and combination of transmission data.
 
-Ontology is a conceptualization of the domain of interest. In this tutorial we call ontology schema the ontology without actual experiment data. See the [graphic representation](../blob/master/docs/ontology/schema.png) of ontology schema  and the ontology schema in [turtle format](../blob/master/docs/ontology/trans_experiment.owl).
+Ontology is a conceptualization of the domain of interest. The data in the ontology is stored in triples (**subject -> predicate -> object**). For example, **E.Coli -> isA -> Pathogen** or **Chicken123 -> inoculationType -> 'Infected'**. In this tutorial we call ontology schema the ontology without actual experiment data. See the [graphic representation](../blob/master/docs/ontology/schema.png) of ontology schema  and the ontology schema in [turtle format](../blob/master/docs/ontology/trans_experiment.owl).
 
 In order to transform the transmission dataset in .xlsx or .csv format to the ontology (semantically annotated dataset) we use the mappings. Mappings  are represented in [yaml format](https://en.wikipedia.org/wiki/YAML) and specify which property from ontology schema has a corresponding column header in the dataset.
 ## Purpose of this tutorial
@@ -86,21 +88,66 @@ To run this process in a docker container follow these steps:
 
 1. Start docker *is this necessary?
 
-2. Go to the mapping folder
+2. Open the terminal at the root folder. Or open the terminal and go to root folder.
 ```
-$ cd src/create_ontology/map_ontology
+# Check if you are in the root folder. Execute the following command:
+$ pwd
+
+# The last mentioned folder in the path should be summer-fair
+$ YOUR_PATH/summer-fair
 ```
-3. Build the image. This may take a wile
+
+
+
+3. Build the image using the Dockerfile located in **src/create_ontology/map_ontology/**. This takes about 15-30 seconds.
 ```
-$ docker build -t mapscript .
+$ docker build . -t mapscript -f src/create_ontology/map_ontology/Dockerfile 
 ```
 4.	Run the container. Note: here you need to pass arguments for the script (**--config** - mapping file and **--filename** - dataset file (.csv or .xlsx))
 
 ```
-$ docker run --name algorithm -v  $(pwd)/data:/map/data mapscript  --config PATH_TO_MAP_FILE --filename  PATH_TO_DATA
+$ docker run --name algorithm -v  $(pwd)/src/create_ontology/map_ontology/data:/map/data mapscript  --config PATH_TO_MAP_FILE --filename  PATH_TO_DATA
 
 # Same command with paths to the example files
-$ docker run --name algorithm -v $(pwd)/data:/map/data mapscript --config result_new.yml --filename data_maldi_UU_2_updated.xlsx
+$ docker run --name algorithm -v $(pwd)/src/create_ontology/map_ontology/data:/map/data mapscript --config result_new.yml --filename data_maldi_UU_2_updated.xlsx
 
 ```
+5.  As the result the semantically annotated dataset with filename `populated_ont.ttl` should be create in folder `/src/create_ontology/map_ontology/data`You can check if the file is created. `ls` allows you to check the content of the folder without entering the folder. 
+You still stay at root folder.
+```
 
+$ ls src/create_ontology/map_ontology/data/
+```
+
+## Local algorithm 
+
+
+In this section we run the local algorithm. In order to work with the semantically annotated dataset we place it to triplestore. The local algorithm retrieves the data from the triplestore using SPARQL([Wikipedia link](https://en.wikipedia.org/wiki/SPARQL))
+
+```
+# You need still be in the root folder
+$ YOUR_PATH/summer-fair
+
+# Granting permission to run the file
+$ chmod +x ./src/fuseki/docker.sh 
+
+# Creating dockers for triplestore and  runs R project
+$ sh ./src/fuseki/docker.sh 
+```
+
+### Triplestore 
+
+Triplestore is a database for ontologies (set of triples). Triplestore allows us to store our data and retrieve it through semantic queries.
+
+In the script [docker.sh](https://github.com/UtrechtUniversity/summer-fair/blob/mapping_script/src/fuseki/docker.sh) first step is to upload data to the triplestore. 
+The triplestore of choice is [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/). 
+In docker.sh we upload the ontology file that is stored in `/src/create_ontology/map_ontology/data` to `mydataset` database in the triplestore. 
+
+Once the docker container is running you go to http://localhost:3030/mydataset you can access and query the ontology using Apache Fuseki UI.
+
+Comment: should we add query examples? 
+
+### Algorithm
+Comment:
+Here we write what algorithm will return. Do not know that yet .
+I have commented out the R docker for now.
