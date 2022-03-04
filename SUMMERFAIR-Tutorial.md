@@ -3,17 +3,17 @@
 
 [Introduction](#Introduction)
 
-[Purpose of this tutorial](#Purposeofthistutorial)
+[Purpose of this tutorial](#Purpose-of-this-tutorial)
 
 [Prerequisites](#Prerequisites)
 
-[Data preprocessing](#Datapreprocessing) 
+[Data preprocessing](#Data-preprocessing) 
 
 [Mapping file](#Mappingfile)  
 
-[Create semantically annotated dataset](#Createsemanticallyannotateddataset)
+[Create semantically annotated dataset](#Create-semantically-annotateddataset)
 
-[Local algorithm ](#Localalgorithm )
+[Local algorithm ](#Local-algorithm )
 
 
 ## Introduction 
