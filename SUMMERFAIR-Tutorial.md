@@ -9,9 +9,9 @@
 
 [Data preprocessing](#Data-preprocessing) 
 
-[Mapping file](#Mappingfile)  
+[Mapping file](#Mapping-file)  
 
-[Create semantically annotated dataset](#Create-semantically-annotateddataset)
+[Create semantically annotated dataset](#Create-semantically-annotated-dataset)
 
 [Local algorithm ](#Local-algorithm )
 
