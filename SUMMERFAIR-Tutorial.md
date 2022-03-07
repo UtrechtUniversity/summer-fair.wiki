@@ -150,14 +150,59 @@ Comment: should we add query examples?
 ### Algorithm
 
 In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. 
+The R-script '[TutorialAlgorithms.R](src/R/TutorialAlgorithms.R)' contains a full example in which the local algorithm is used on two data sets and combined using a meta-analysis. 
+
+#### Sourcing required R-scripts
+```
+# source required R scripts  ####
+# scripts should be in subfolder "src/R" 
+source("src/R/DataManipulationRules.R")    #Data manipulation rules are pre- or user defined
+source("src/R/LocalAlgorithm.R")           #Estimation methods
+source("src/R/Query.r")                    #Query function
+```
 
 ##### Rules for data transforms
+The values of measurement or result contain information whether an individual is positive for the pathogen or not. 
+The function `analyseTransmission` requires a "rule" to transform data. The rule determines based on a sequence of values of an animal for each sampling time whether it is positive or negative. 
+Rules used in this tutorial are:
+* rule.sinceany.cutoff: Determine negative and positive by a cut-off (to be specified as parameter `cutoff`). All sampling times are considered positive after first positive 
+* rule.sinceany.recode: Determine negative and positive by a code (to be specified as parameter `codesposnegmiss`). All sampling times are considered positive after first positive 
 
+Rules can be written by a user following the principle of the rules as shown in [`DataManipulationRules.R`](https://github.com/UtrechtUniversity/summer-fair/blob/973f15e8d84d24c6fce554eac7738bfe0bcd78a6/src/R/DataManipulationRules.R).
 
 ##### Estimation
-
-
-##### Output of local algorithm
+```
+#run analysis over data set A
+localA <- analyseTransmission(inputdata = dataA,           #data set
+                              rule = rule.sinceany.cutoff, #rule to determine infection status
+                              var.id = c("sample_measure"),#variable defining infection status
+                              method = "glm",              #estimation method
+                              cutoff = 0,                  #cutoff value for infection status
+                              preventError = TRUE,         #TRUE = remove entries with > 1 case but FOI = 0
+                              covars = "treatment",        #co variants 
+                              reference = "control",       #reference category for multivariable estimation
+                              control = "0")               #value of control treatment
+#run analysis over data set B
+localB<- analyseTransmission(inputdata = dataB,            #data set
+                             rule = rule.sinceany.recode,  #rule to determine infection status
+                             var.id = c("sample_result"),  #variable defining infection status
+                             method = "glm",               #estimation method
+                             codesposnegmiss = c("+","-","NA"), #values determining infection status pos, neg of missing
+                             preventError = TRUE,          #TRUE = remove entries with > 1 case but FOI = 0
+                             covars = "treatment",         #co variants 
+                             reference = "control",        #reference category for multivariable estimation
+                             control = "")                 #value of control treatment
+```
+##### Output of local algorithm into meta analysis
+Output of this analysis is the S3 Object produced by the function `glm`. These can be combined in the global algorithm performing a meta analysis.
+```
+#combine estimates of control group with standard meta-analysis techniques ####
+metaana <- combine.estimates.glm(list(localA,localB),
+                             select.treatment = "control") 
+print(metaana)
+forest.meta(metaana)
+funnel.meta(metaana,studlab=TRUE,contour = c(0.9, 0.95, 0.99))
+```
 
 Comment:
 Here we write what algorithm will return. Do not know that yet .
