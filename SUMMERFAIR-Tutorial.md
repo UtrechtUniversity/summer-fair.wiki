@@ -148,6 +148,17 @@ Once the docker container is running you go to http://localhost:3030/mydataset y
 Comment: should we add query examples? 
 
 ### Algorithm
+
+In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. 
+
+##### Rules for data transforms
+
+
+##### Estimation
+
+
+##### Output of local algorithm
+
 Comment:
 Here we write what algorithm will return. Do not know that yet .
 I have commented out the R docker for now.
