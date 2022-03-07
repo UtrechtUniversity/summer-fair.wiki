@@ -150,7 +150,7 @@ Comment: should we add query examples?
 ### Algorithm
 
 In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. 
-The R-script '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summer-fair/blob/973f15e8d84d24c6fce554eac7738bfe0bcd78a6/src/R/TutorialAlgorithms.R)' contains a full example in which the local algorithm is used on two data sets and combined using a meta-analysis. 
+The R-script '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summer-fair/blob/d16057a71b340df809f1f00e1712afd832fc7a55/src/R/TutorialAlgorithms.R)' contains a full example in which the local algorithm is used on two data sets and combined using a meta-analysis. 
 
 #### Sourcing required R-scripts
 ```
