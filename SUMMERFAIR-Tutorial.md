@@ -162,8 +162,8 @@ source("src/R/Query.r")                    #Query function
 ```
 
 ##### Rules for data transforms
-The values of measurement or result contain information whether an individual is positive for the pathogen or not. 
-The function `analyseTransmission` requires a "rule" to transform data. The rule determines based on a sequence of values of an animal for each sampling time whether it is positive or negative. 
+The values of `measurement` or `result` contain information whether an individual is positive or negative for the pathogen of interest. 
+The function `analyseTransmission` requires a "rule" to transform data into infection states (susceptible =0, latent =1, infectious =2 and recovered =3). The rule determines based on a sequence of values of an animal for each sampling time whether it is positive or negative. 
 Rules used in this tutorial are:
 * rule.sinceany.cutoff: Determine negative and positive by a cut-off (to be specified as parameter `cutoff`). All sampling times are considered positive after first positive 
 * rule.sinceany.recode: Determine negative and positive by a code (to be specified as parameter `codesposnegmiss`). All sampling times are considered positive after first positive 
