@@ -117,10 +117,9 @@ You still stay at root folder.
 $ ls src/create_ontology/map_ontology/data/
 ```
 
-## Local algorithm 
+## Analyses 
 
-
-In this section we run the local algorithm. In order to work with the semantically annotated dataset we place it to triplestore. The local algorithm retrieves the data from the triplestore using SPARQL([Wikipedia link](https://en.wikipedia.org/wiki/SPARQL))
+In this section we run the analyses. In order to work with the semantically annotated dataset we place it to triplestore. The local algorithm retrieves the data from the triplestore using SPARQL([Wikipedia link](https://en.wikipedia.org/wiki/SPARQL))
 
 
 **For Windows**:
@@ -158,8 +157,12 @@ Comment: should we add query examples? Link to some examples Yes
 
 ### Algorithm
 
-In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. 
+In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. This is coded in R and you will need R-scripts in the folder `./src/R`. 
+
 The R-script '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summer-fair/blob/d16057a71b340df809f1f00e1712afd832fc7a55/src/R/TutorialAlgorithms.R)' contains a full example in which the local algorithm is used on two data sets and combined using a meta-analysis. 
+
+* Open R and the file '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summer-fair/blob/d16057a71b340df809f1f00e1712afd832fc7a55/src/R/TutorialAlgorithms.R)' 
+
 
 #### Sourcing required R-scripts
 ```
@@ -168,6 +171,14 @@ The R-script '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summ
 source("src/R/DataManipulationRules.R")    #Data manipulation rules are pre- or user defined
 source("src/R/LocalAlgorithm.R")           #Estimation methods
 source("src/R/Query.r")                    #Query function
+```
+
+#### Loading a data set
+The `get.data` function runs the query in `src/R/Query.r` on the populated ontology in the triple store. Data set 'datasetA' is located for example in "http://localhost:3030/datasetA". 
+Adapt code below to specify the name of the data set in your triplestore.
+```
+# get data ####
+dataA<- get.data("http://localhost:3030/datasetA")
 ```
 
 ##### Rules for data transforms
