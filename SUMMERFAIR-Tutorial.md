@@ -79,7 +79,7 @@ The mapping file is used in a python script to automatically create instances an
 The created instances are represented as RDF triples, i.e. semantically annotated data set, your  in the output folder.
 To run this process in a docker container follow these steps:
 
-* For mac/linux users just enter the commands in the terminal. 
+* For macOS/Linux users just enter the commands in the terminal. 
 * For Windows: Press Windows+R to open the Run dialog box, and then type “powershell” in the text box
 
 1. Start docker *is this necessary?
@@ -123,7 +123,7 @@ $ ls src/create_ontology/map_ontology/data/
 In this section we run the local algorithm. In order to work with the semantically annotated dataset we place it to triplestore. The local algorithm retrieves the data from the triplestore using SPARQL([Wikipedia link](https://en.wikipedia.org/wiki/SPARQL))
 
 
-For Windows:
+**For Windows**:
 ```
 # You need still be in the root folder
 $ YOUR_PATH/summer-fair
@@ -132,7 +132,7 @@ $ YOUR_PATH/summer-fair
 ./src/fuseki/docker.sh 
 ```
 
-For Mac, Linux:
+**For macOS, Linux:**
 ```
 # You need still be in the root folder
 $ YOUR_PATH/summer-fair
@@ -152,7 +152,7 @@ In the script [docker.sh](https://github.com/UtrechtUniversity/summer-fair/blob/
 The triplestore of choice is [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/). 
 In docker.sh we upload the ontology file that is stored in `/src/create_ontology/map_ontology/data` to `mydataset` database in the triplestore. 
 
-Once the docker container is running you go to http://localhost:3030/mydataset you can access and query the ontology using Apache Fuseki UI.
+Once the docker container is running you go to http://localhost:3030/ you can access and query the ontology using Apache Fuseki UI. (**username**: admin ; **password**: admin)
 
 Comment: should we add query examples? Link to some examples Yes
 
