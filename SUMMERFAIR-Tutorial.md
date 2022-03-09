@@ -13,7 +13,7 @@
 
 [Create semantically annotated dataset](#Create-semantically-annotated-dataset)
 
-[Local algorithm ](#Local-algorithm )
+[Analyses](#Analyses )
 
 
 ## Introduction 
