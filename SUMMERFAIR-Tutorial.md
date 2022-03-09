@@ -122,18 +122,26 @@ $ ls src/create_ontology/map_ontology/data/
 
 In this section we run the local algorithm. In order to work with the semantically annotated dataset we place it to triplestore. The local algorithm retrieves the data from the triplestore using SPARQL([Wikipedia link](https://en.wikipedia.org/wiki/SPARQL))
 
+
+For Windows:
 ```
 # You need still be in the root folder
 $ YOUR_PATH/summer-fair
 
-# Granting permission to run the file - only on LINUX, UNIX or Mac
-$ chmod +x ./src/fuseki/docker.sh 
-
-# Creating dockers for triplestore and  runs R project - on LINUX, UNIX or Mac
-$ sh ./src/fuseki/docker.sh 
-
 #Creating dockers for triplestore and  runs R project - on Windows
 ./src/fuseki/docker.sh 
+```
+
+For Mac, Linux:
+```
+# You need still be in the root folder
+$ YOUR_PATH/summer-fair
+
+# Granting permission to run the file
+$ chmod +x ./src/fuseki/docker.sh 
+
+# Creating dockers for triplestore and  runs R project 
+$ sh ./src/fuseki/docker.sh 
 ```
 
 ### Triplestore 
