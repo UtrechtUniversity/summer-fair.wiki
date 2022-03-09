@@ -126,11 +126,14 @@ In this section we run the local algorithm. In order to work with the semantical
 # You need still be in the root folder
 $ YOUR_PATH/summer-fair
 
-# Granting permission to run the file
+# Granting permission to run the file - only on LINUX, UNIX or Mac
 $ chmod +x ./src/fuseki/docker.sh 
 
-# Creating dockers for triplestore and  runs R project
+# Creating dockers for triplestore and  runs R project - on LINUX, UNIX or Mac
 $ sh ./src/fuseki/docker.sh 
+
+#Creating dockers for triplestore and  runs R project - on Windows
+./src/fuseki/docker.sh 
 ```
 
 ### Triplestore 
@@ -143,7 +146,7 @@ In docker.sh we upload the ontology file that is stored in `/src/create_ontology
 
 Once the docker container is running you go to http://localhost:3030/mydataset you can access and query the ontology using Apache Fuseki UI.
 
-Comment: should we add query examples? 
+Comment: should we add query examples? Link to some examples Yes
 
 ### Algorithm
 
