@@ -102,12 +102,12 @@ $ docker build . -t mapscript -f src/create_ontology/map_ontology/Dockerfile
 4.	Run the container. Note: here you need to pass arguments for the script (**--config** - mapping file and **--filename** - dataset file (.csv or .xlsx))
 
 ```
-$ docker run --name algorithm -v  $(pwd)/src/create_ontology/map_ontology/data:/map/data mapscript  --config PATH_TO_MAP_FILE --filename  PATH_TO_DATA
+$ docker run --name algorithm -v  "$(pwd)/src/create_ontology/map_ontology/data:/map/data" mapscript  --config PATH_TO_MAP_FILE --filename  PATH_TO_DATA
 ```
 For this tutorial use:
 ```
 # Same command with paths to the example files
-$ docker run --name algorithm -v $(pwd)/src/create_ontology/map_ontology/data:/map/data mapscript --config result_new.yml --filename data_maldi_UU_2_updated.xlsx
+$ docker run --name algorithm -v "$(pwd)/src/create_ontology/map_ontology/data:/map/data" mapscript --config result_new.yml --filename data_maldi_UU_2_updated.xlsx
 
 ```
 5.  As the result the semantically annotated dataset with filename `populated_ont.ttl` should be create in folder `/src/create_ontology/map_ontology/data`You can check if the file is created. `ls` allows you to check the content of the folder without entering the folder. 
