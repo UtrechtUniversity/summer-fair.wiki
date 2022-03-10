@@ -1,0 +1,1 @@
+The SUMMERFAIR project was financially supported by ZonMW ([541003004](https://www.zonmw.nl/nl/onderzoek-resultaten/geneesmiddelen/programmas/project-detail/antibiotica-resistentie-abr/summarizing-antimicrobial-transmission-data-to-enable-data-reanalysis-and-predictions-by-fair-data-u/)). 
