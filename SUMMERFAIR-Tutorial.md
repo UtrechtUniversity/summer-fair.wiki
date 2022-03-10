@@ -7,17 +7,18 @@
 
 [Prerequisites](#Prerequisites)
 
-[Data preprocessing](#Data-preprocessing) 
+[Data preparation and mapping] (# Part I: Data preparation and mapping)
 
-[Mapping file](#Mapping-file)  
+[Data preprocessing](##Data-preprocessing) 
 
-[Create semantically annotated dataset](#Create-semantically-annotated-dataset)
+[Mapping file](##Mapping-file)  
+
+[Create semantically annotated dataset](##Create-semantically-annotated-dataset)
 
 [Analyses](#Analyses )
 
 
-## Introduction 
-
+# Introduction 
 
 Data of transmission of infections in animals and humans enables the quantification of crucial parameters, e.g. . Each dataset is often only a small set of observations. 
 In SUMMERFAIR project we reuse and combine existing data sets to increase precision and reduce the need for repetition of experiments.
@@ -47,6 +48,7 @@ We use Docker to package our application and install for researchers all the nec
 
 Installation instructions depends on the operating system and can be found [here](https://docs.docker.com/get-docker/). 
 
+# Part I: Data preparation and mapping
 ## Data preprocessing 
 
 The columns in the dataset will be mapped to concepts in the ontology. In order to perform this mapping the dataset should be in the right format.
@@ -116,8 +118,7 @@ You still stay at root folder.
 
 $ ls src/create_ontology/map_ontology/data/
 ```
-
-## Analyses 
+# Part II: Analyses
 
 In this section we run the analyses. In order to work with the semantically annotated dataset we place it to triplestore. The local algorithm retrieves the data from the triplestore using SPARQL([Wikipedia link](https://en.wikipedia.org/wiki/SPARQL))
 
@@ -143,7 +144,7 @@ $ chmod +x ./src/fuseki/docker.sh
 $ sh ./src/fuseki/docker.sh 
 ```
 
-### Triplestore 
+## Triplestore 
 
 Triplestore is a database for ontologies (set of triples). Triplestore allows us to store our data and retrieve it through semantic queries.
 
@@ -155,7 +156,7 @@ Once the docker container is running you go to http://localhost:3030/ you can ac
 
 Comment: should we add query examples? Link to some examples Yes
 
-### Algorithm
+## Algorithm
 
 In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. This is coded in R and you will need R-scripts in the folder `./src/R`. 
 
@@ -164,7 +165,7 @@ The R-script '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summ
 * Open R and the file '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summer-fair/blob/d16057a71b340df809f1f00e1712afd832fc7a55/src/R/TutorialAlgorithms.R)' 
 
 
-#### Sourcing required R-scripts
+### Sourcing required R-scripts
 ```
 # source required R scripts  ####
 # scripts should be in subfolder "src/R" 
@@ -173,7 +174,7 @@ source("src/R/LocalAlgorithm.R")           #Estimation methods
 source("src/R/Query.r")                    #Query function
 ```
 
-#### Loading a data set
+### Loading a data set
 The `get.data` function runs the query in `src/R/Query.r` on the populated ontology in the triple store. Data set 'datasetA' is located for example in "http://localhost:3030/datasetA". 
 Adapt code below to specify the name of the data set in your triplestore.
 ```
@@ -181,7 +182,7 @@ Adapt code below to specify the name of the data set in your triplestore.
 dataA<- get.data("http://localhost:3030/datasetA")
 ```
 
-##### Rules for data transforms
+### Rules for data transforms
 The values of `measurement` or `result` contain information whether an individual is positive or negative for the pathogen of interest. 
 The function `analyseTransmission` requires a "rule" to transform data into infection states (susceptible =0, latent =1, infectious =2 and recovered =3). The rule determines based on a sequence of values of an animal for each sampling time whether it is positive or negative. 
 Rules used in this tutorial are:
@@ -190,7 +191,7 @@ Rules used in this tutorial are:
 
 Rules can be written by a user following the principle of the rules as shown in [`DataManipulationRules.R`](https://github.com/UtrechtUniversity/summer-fair/blob/973f15e8d84d24c6fce554eac7738bfe0bcd78a6/src/R/DataManipulationRules.R).
 
-##### Estimation
+### Estimation
 ```
 #run analysis over data set A
 localA <- analyseTransmission(inputdata = dataA,           #data set
@@ -213,7 +214,7 @@ localB<- analyseTransmission(inputdata = dataB,            #data set
                              reference = "control",        #reference category for multivariable estimation
                              control = "")                 #value of control treatment
 ```
-##### Output of local algorithm into meta analysis
+### Output of local algorithm into meta analysis
 Output of this analysis is the S3 Object produced by the function `glm`. These can be combined in the global algorithm performing a meta analysis.
 ```
 #combine estimates of control group with standard meta-analysis techniques ####
