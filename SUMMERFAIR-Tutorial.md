@@ -7,7 +7,7 @@
 
 [Prerequisites](#Prerequisites)
 
-[Data preparation and mapping](#Part-I:-Data-preparation-and-mapping)
+[Data preparation and mapping](#Part-I-Data-preparation-and-mapping)
 
 [Data preprocessing](#Data-preprocessing) 
 
@@ -15,7 +15,7 @@
 
 [Create semantically annotated dataset](#Create-semantically-annotated-dataset)
 
-[Analyses](#Analyses)
+[Analyses](#Part-II-Analyses)
 
 
 # Introduction 
@@ -48,7 +48,7 @@ We use Docker to package our application and install for researchers all the nec
 
 Installation instructions depends on the operating system and can be found [here](https://docs.docker.com/get-docker/). 
 
-# Part I: Data preparation and mapping
+# Part I Data preparation and mapping
 ## Data preprocessing 
 
 The columns in the dataset will be mapped to concepts in the ontology. In order to perform this mapping the dataset should be in the right format.
@@ -118,7 +118,7 @@ You still stay at root folder.
 
 $ ls src/create_ontology/map_ontology/data/
 ```
-# Part II: Analyses
+# Part II Analyses
 
 In this section we run the analyses. In order to work with the semantically annotated dataset we place it to triplestore. The local algorithm retrieves the data from the triplestore using SPARQL([Wikipedia link](https://en.wikipedia.org/wiki/SPARQL))
 
