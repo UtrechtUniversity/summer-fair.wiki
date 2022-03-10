@@ -15,7 +15,7 @@
 
 [Create semantically annotated dataset](##Create-semantically-annotated-dataset)
 
-[Analyses](#Analyses )
+[Analyses](#Analyses)
 
 
 # Introduction 
