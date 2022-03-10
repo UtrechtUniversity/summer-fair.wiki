@@ -7,7 +7,7 @@
 
 [Prerequisites](#Prerequisites)
 
-[Data preparation and mapping] (# Part I: Data preparation and mapping)
+[Data preparation and mapping] (#Part-I:-Data-preparation-and-mapping)
 
 [Data preprocessing](##Data-preprocessing) 
 
