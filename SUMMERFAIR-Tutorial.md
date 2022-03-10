@@ -7,13 +7,13 @@
 
 [Prerequisites](#Prerequisites)
 
-[Data preparation and mapping] (#Part-I:-Data-preparation-and-mapping)
+[Data preparation and mapping](#Part-I:-Data-preparation-and-mapping)
 
-[Data preprocessing](##Data-preprocessing) 
+[Data preprocessing](#Data-preprocessing) 
 
-[Mapping file](##Mapping-file)  
+[Mapping file](#Mapping-file)  
 
-[Create semantically annotated dataset](##Create-semantically-annotated-dataset)
+[Create semantically annotated dataset](#Create-semantically-annotated-dataset)
 
 [Analyses](#Analyses)
 
