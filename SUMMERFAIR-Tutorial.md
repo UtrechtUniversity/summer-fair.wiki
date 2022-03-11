@@ -3,55 +3,47 @@
 
 [Introduction](#Introduction)
 
-[Purpose of this tutorial](#Purpose-of-this-tutorial)
+[Purpose of this tutorial](#Purposeofthistutorial)
 
 [Prerequisites](#Prerequisites)
 
-[Data preparation and mapping](#Part-I-Data-preparation-and-mapping)
+[Data preprocessing](#Datapreprocessing) 
 
-[Data preprocessing](#Data-preprocessing) 
+[Mapping file](#Mappingfile)  
 
-[Mapping file](#Mapping-file)  
+[Create semantically annotated dataset](#Createsemanticallyannotateddataset)
 
-[Create semantically annotated dataset](#Create-semantically-annotated-dataset)
-
-[Analyses](#Part-II-Analyses)
+[Local algorithm ](#Localalgorithm )
 
 
 # Introduction 
+Data sets on transmission experiments may vary in format, structure, syntax and semantics. It is difficult to combine these heterogeneous data sets, for example, to do reanalysis and meta-analysis. In the [SUMMERFAIR project](SUMMERFAIR.md) we integrate existing data sets on transmission experiments by using semantic web technologies.
 
-Data of transmission of infections in animals and humans enables the quantification of crucial parameters, e.g. . Each dataset is often only a small set of observations. 
-In SUMMERFAIR project we reuse and combine existing data sets to increase precision and reduce the need for repetition of experiments.
-To reuse of transmission datasets by FAIR data principles, we developed a shared vocabulary (i.e. domain-ontology) and a workflow enabling reuse and combination of transmission data.
+We developed an [ontology](Ontology.md) that describes the main concepts and relations in the domain of transmission. By mapping existing data sets to the concepts in the ontology, the data sets are standardized and can be combined. The mapped data sets are represented as linked data triples.
 
-Ontology is a conceptualization of the domain of interest. The data in the ontology is stored in triples (**subject -> predicate -> object**). For example, **E.Coli -> isA -> Pathogen** or **Chicken123 -> inoculationType -> 'Inoculated'**. In this tutorial we call the ontology schema the ontology without actual experiment data. See the [graphic representation](../blob/master/docs/ontology/schema.png) of ontology schema  and the ontology schema in [turtle format](../blob/master/docs/ontology/trans_experiment.owl).
-
-In order to transform the transmission dataset in .xlsx or .csv format to the ontology (semantically annotated dataset) we use the mappings. Mappings  are represented in [yaml format](https://en.wikipedia.org/wiki/YAML) and specify which property from the ontology has a corresponding column header in the dataset.
 ## Purpose of this tutorial
+In this tutorial we will show step by step how we integrate the datasets. In addition, we show how you can query and analyze the integrated datasets.
 
-In this tutorial we go through each step of our workflow: preprocess the dataset, fill in mapping file, create populated ontology, run the algorithm.
 
-This tutorial allows us to update the data format and make it reusable. We run the algorithm and get the aggregated result, which later we can combine with results from other research universities. 
+## Prerequisites
+You need some knowledge of the terminal (command line) to follow this tutorial.
+You will use basic commands like `cd`, `cp` and specify paths to files on your system. 
 
-Research needs knowledge of basic work with terminal (command line), as `cd`, `cp` and specify path to the file based on the operating system. 
-
-### Prerequisites
 **Repository**
-
 Clone or download this repository
+In this tutorial we will use the example data sets and mapping file that are included in the repository.
 
 **Docker**
+Make sure you have installed [Docker](https://en.wikipedia.org/wiki/Docker_(software)).
+Installation instructions depend on the operating system and can be found [here](https://docs.docker.com/get-docker/). 
 
+We use Docker to package our application and install all the necessary software and libraries. 
+You do not need to install any other software. 
 
-To create the mapping file you need to run [Docker](https://en.wikipedia.org/wiki/Docker_(software)). 
-We use Docker to package our application and install for researchers all the necessary software and libraries. Researchers do not need to install Python, R, etc., instead only Docker is used. 
-
-Installation instructions depends on the operating system and can be found [here](https://docs.docker.com/get-docker/). 
-
-# Part I Data preparation and mapping
+# Part I: Data preparation and mapping
 ## Data preprocessing 
-
-The columns in the dataset will be mapped to concepts in the ontology. In order to perform this mapping the dataset should be in the right format.
+The example [data set](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_original.xlsx) is in tabular format  
+The columns in this dataset will be mapped to concepts in the ontology. In order to perform this mapping the dataset should be in the right format.
 
 This implies that:
 - column headers have unique, meaningful names
@@ -59,12 +51,14 @@ This implies that:
 - preferably, single column headers are related to a single variable
 - if multiple column headers are related to a single variable, these should be a consecutive sequence
 
-This [raw data set](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_original.xlsx) is converted to a [preprocessed data set](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_modified.xlsx). 
+The example files show how the [original data set](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_original.xlsx) is converted to a [preprocessed data set](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_modified.xlsx).
 
 
 ## Mapping file
-The [ontology](../blob/mapping_script/src/create_ontology/map_ontology/trans_ont.owl) is an empty data model, which comprises the main classes in the domain, the properties and the relations between these concepts
-The main classes in our ontology are **Experiment**, **Measurement**, **Host** and **Environment**.
+In order to transform the transmission dataset in .xlsx or .csv format to the ontology (semantically annotated dataset) we use the mappings. Mappings  are represented in [yaml format](https://en.wikipedia.org/wiki/YAML) and specify which property from ontology schema has a corresponding column header in the dataset.
+
+The [ontology](../blob/mapping_script/src/create_ontology/map_ontology/trans_ont.owl) is an empty data model, which comprises the main classes in the domain, the properties and the relations between these concepts.
+Important classes in our ontology are **Experiment**, **Measurement**, **Host** and **Environment**.
 
 The columns in a data set with the right format are mapped to the concepts in the ontology. 
 The mapping is specified in a yaml file, see the [example mapping file](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_mapping.yml). 
@@ -76,9 +70,12 @@ It represents any type of measurement during the experiment (e.g. swab sample, b
 If the dataset contains more than one type of Measurement, then in the mapping template we need to copy all its attributes of the Measurement class. 
 See the [example mapping file](../blob/mapping_script/src/create_ontology/map_ontology/data/sample2_mapping.yml) for the [example dataset](../blob/mapping_script/src/create_ontology/map_ontology/data/sample2.xlsx).
 
+
 ## Create semantically annotated dataset
 The mapping file is used in a python script to automatically create instances and populate the ontology.
-The created instances are represented as RDF triples, i.e. semantically annotated data set, your  in the output folder.
+The created instances are represented as [RDF triples](Ontology.md), i.e. a semantically annotated data set, in the output folder.
+
+
 To run this process in a docker container follow these steps:
 
 * For macOS/Linux users just enter the commands in the terminal. 
@@ -117,114 +114,36 @@ You still stay at root folder.
 ```
 
 $ ls src/create_ontology/map_ontology/data/
-```
+
 # Part II Analyses
 
 In this section we run the analyses. In order to work with the semantically annotated dataset we place it to triplestore. The local algorithm retrieves the data from the triplestore using SPARQL([Wikipedia link](https://en.wikipedia.org/wiki/SPARQL))
 
+## Triplestore 
 
-**For Windows**:
-```
-# You need still be in the root folder
-$ YOUR_PATH/summer-fair
+Triplestore is a database for data in triple format. A triplestore allows us to store our data and retrieve it through semantic queries.
 
-#Creating dockers for triplestore and  runs R project - on Windows
-./src/fuseki/docker.sh 
-```
+In the script [docker.sh](https://github.com/UtrechtUniversity/summer-fair/blob/mapping_script/src/fuseki/docker.sh) the first step is to upload data to the triplestore. 
+Our triplestore of choice is [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/). 
+In the shell script `docker.sh` we upload the ontology file that is stored in `/src/create_ontology/map_ontology/data` to `mydataset` database in the triplestore. 
 
-**For macOS, Linux:**
+
 ```
-# You need still be in the root folder
+# Make sure you are in the root folder
 $ YOUR_PATH/summer-fair
 
 # Granting permission to run the file
 $ chmod +x ./src/fuseki/docker.sh 
 
-# Creating dockers for triplestore and  runs R project 
+# Creates dockers for triplestore and runs R algorithm
 $ sh ./src/fuseki/docker.sh 
 ```
 
-## Triplestore 
+Once the docker container is running you go to http://localhost:3030/mydataset you can access and query the ontology using Apache Fuseki UI.
 
-Triplestore is a database for ontologies (set of triples). Triplestore allows us to store our data and retrieve it through semantic queries.
+Comment: should we add query examples? 
 
-In the script [docker.sh](https://github.com/UtrechtUniversity/summer-fair/blob/mapping_script/src/fuseki/docker.sh) first step is to upload data to the triplestore. 
-The triplestore of choice is [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/). 
-In docker.sh we upload the ontology file that is stored in `/src/create_ontology/map_ontology/data` to `mydataset` database in the triplestore. 
-
-Once the docker container is running you go to http://localhost:3030/ you can access and query the ontology using Apache Fuseki UI. (**username**: admin ; **password**: admin)
-
-Comment: should we add query examples? Link to some examples Yes
-
-## Algorithm
-
-In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. This is coded in R and you will need R-scripts in the folder `./src/R`. 
-
-The R-script '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summer-fair/blob/d16057a71b340df809f1f00e1712afd832fc7a55/src/R/TutorialAlgorithms.R)' contains a full example in which the local algorithm is used on two data sets and combined using a meta-analysis. 
-
-* Open R and the file '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summer-fair/blob/d16057a71b340df809f1f00e1712afd832fc7a55/src/R/TutorialAlgorithms.R)' 
-
-
-### Sourcing required R-scripts
-```
-# source required R scripts  ####
-# scripts should be in subfolder "src/R" 
-source("src/R/DataManipulationRules.R")    #Data manipulation rules are pre- or user defined
-source("src/R/LocalAlgorithm.R")           #Estimation methods
-source("src/R/Query.r")                    #Query function
-```
-
-### Loading a data set
-The `get.data` function runs the query in `src/R/Query.r` on the populated ontology in the triple store. Data set 'datasetA' is located for example in "http://localhost:3030/datasetA". 
-Adapt code below to specify the name of the data set in your triplestore.
-```
-# get data ####
-dataA<- get.data("http://localhost:3030/datasetA")
-```
-
-### Rules for data transforms
-The values of `measurement` or `result` contain information whether an individual is positive or negative for the pathogen of interest. 
-The function `analyseTransmission` requires a "rule" to transform data into infection states (susceptible =0, latent =1, infectious =2 and recovered =3). The rule determines based on a sequence of values of an animal for each sampling time whether it is positive or negative. 
-Rules used in this tutorial are:
-* rule.sinceany.cutoff: Determine negative and positive by a cut-off (to be specified as parameter `cutoff`). All sampling times are considered positive after first positive 
-* rule.sinceany.recode: Determine negative and positive by a code (to be specified as parameter `codesposnegmiss`). All sampling times are considered positive after first positive 
-
-Rules can be written by a user following the principle of the rules as shown in [`DataManipulationRules.R`](https://github.com/UtrechtUniversity/summer-fair/blob/973f15e8d84d24c6fce554eac7738bfe0bcd78a6/src/R/DataManipulationRules.R).
-
-### Estimation
-```
-#run analysis over data set A
-localA <- analyseTransmission(inputdata = dataA,           #data set
-                              rule = rule.sinceany.cutoff, #rule to determine infection status
-                              var.id = c("sample_measure"),#variable defining infection status
-                              method = "glm",              #estimation method
-                              cutoff = 0,                  #cutoff value for infection status
-                              preventError = TRUE,         #TRUE = remove entries with > 1 case but FOI = 0
-                              covars = "treatment",        #co variants 
-                              reference = "control",       #reference category for multivariable estimation
-                              control = "0")               #value of control treatment
-#run analysis over data set B
-localB<- analyseTransmission(inputdata = dataB,            #data set
-                             rule = rule.sinceany.recode,  #rule to determine infection status
-                             var.id = c("sample_result"),  #variable defining infection status
-                             method = "glm",               #estimation method
-                             codesposnegmiss = c("+","-","NA"), #values determining infection status pos, neg of missing
-                             preventError = TRUE,          #TRUE = remove entries with > 1 case but FOI = 0
-                             covars = "treatment",         #co variants 
-                             reference = "control",        #reference category for multivariable estimation
-                             control = "")                 #value of control treatment
-```
-### Output of local algorithm into meta analysis
-Output of this analysis is the S3 Object produced by the function `glm`. These can be combined in the global algorithm performing a meta analysis.
-```
-#combine estimates of control group with standard meta-analysis techniques ####
-metaana <- combine.estimates.glm(list(localA,localB),
-                             select.treatment = "control") 
-print(metaana)
-forest.meta(metaana)
-funnel.meta(metaana,studlab=TRUE,contour = c(0.9, 0.95, 0.99))
-```
-
+### Algorithm
 Comment:
 Here we write what algorithm will return. Do not know that yet .
 I have commented out the R docker for now.
