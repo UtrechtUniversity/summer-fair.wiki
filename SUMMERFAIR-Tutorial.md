@@ -2,24 +2,17 @@
 ##### Table of Contents  
 
 [Introduction](#Introduction)
-
-    [Purpose of this tutorial](#Purpose-of-this-tutorial)
-
-    [Prerequisites](#Prerequisites)
+- [Purpose of this tutorial](#Purpose-of-this-tutorial)
+- [Prerequisites](#Prerequisites)
 
 [Data preparation and mapping](#Part-I-Data-preparation-and-mapping)
-
-    [Data preprocessing](#Data-preprocessing) 
-
-    [Mapping file](#Mapping-file)  
-
-    [Create semantically annotated dataset](#Create-semantically-annotated-dataset)
+- [Data preprocessing](#Data-preprocessing) 
+- [Mapping file](#Mapping-file)  
+- [Create semantically annotated dataset](#Create-semantically-annotated-dataset)
 
 [Analyses](#Part-II-Analyses)
-
-    [Triplestore](#Triplestore)
-
-    [Algorithm]()
+- [Triplestore](#Triplestore)
+- [Algorithm](#Algorithm)
 
 
 # Introduction 
