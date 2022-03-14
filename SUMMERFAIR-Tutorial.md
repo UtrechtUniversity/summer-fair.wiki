@@ -127,9 +127,18 @@ In the script [docker.sh](https://github.com/UtrechtUniversity/summer-fair/blob/
 Our triplestore of choice is [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/). 
 In the shell script `docker.sh` we upload the ontology file that is stored in `/src/create_ontology/map_ontology/data` to `mydataset` database in the triplestore. 
 
+**For Windows**:
+```
+# You need still be in the root folder
+$ YOUR_PATH/summer-fair
+
+# Creates dockers for triplestore and runs R algorithm
+$ sh ./src/fuseki/docker.sh 
 
 ```
-# Make sure you are in the root folder
+
+**For macOS, Linux:**
+# You need still be in the root folder
 $ YOUR_PATH/summer-fair
 
 # Granting permission to run the file
