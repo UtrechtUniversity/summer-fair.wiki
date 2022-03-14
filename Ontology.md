@@ -3,3 +3,5 @@ Ontology is a conceptualization of the domain of interest. The data in the ontol
 
 RDF 
 semantically annotated data sets
+
+[Tutorial link][wiki/SUMMERFAIR-Tutorial]
