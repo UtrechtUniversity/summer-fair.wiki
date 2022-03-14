@@ -138,6 +138,7 @@ $ sh ./src/fuseki/docker.sh
 ```
 
 **For macOS, Linux:**
+```
 # You need still be in the root folder
 $ YOUR_PATH/summer-fair
 
