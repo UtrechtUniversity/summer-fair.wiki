@@ -19,8 +19,8 @@ SELECT ?chicken ?chickenID
        
 WHERE
   {
-    ?chicken :id ?chicken_id   
-    ?chicken_id  :inoculationStatus 'Infected' .
+    ?chicken :id ?chickenID.
+    ?chicken :inoculationStatus 'I' . # 'I' in the dataset stand for 'Inoculated' 
   }
 
 ```
