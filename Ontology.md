@@ -24,4 +24,4 @@ This creates an semantically annotated data set which comprises the variables an
 
 ## Triplestore
 Triple data have a graph like structure. They are stored in special databases called [triplestores](https://en.wikipedia.org/wiki/Triplestore).
-Information from a triplestore can be retrieved through semantic queries in for example, [SPARQL SPARQL Protocol and RDF Query Language)](https://en.wikipedia.org/wiki/SPARQL). See the SPARQL page for more information and some example queries.
+Information from a triplestore can be retrieved through semantic queries in for example, [SPARQL](https://en.wikipedia.org/wiki/SPARQL) (SPARQL Protocol and RDF Query Language). See the SPARQL page for more information and some example queries.

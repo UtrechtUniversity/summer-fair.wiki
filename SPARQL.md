@@ -1,10 +1,10 @@
 ## SPARQL
-[SPARQL SPARQL Protocol and RDF Query Language)](https://www.w3.org/TR/rdf-sparql-query/) is an RDF query language.
+[SPARQL](https://www.w3.org/TR/rdf-sparql-query/) is an RDF query language.
 In RDF data all schema level information, like the relationships between concepts or their properties, is explicitly defined
 and accessible through SPARQL queries.
 
 SPARQL queries consist of a three blocks:
-- prefixes: namespaces of the vocabularies used in the query (will make the query more readable)
+- prefixes: namespaces of the vocabularies used in the query (will make the quer more readable)
 - query:
     - SELECT: variables to appear in the query result
     - WHERE:  triple patterns to match against the data graph
