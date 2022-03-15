@@ -133,7 +133,7 @@ In the shell script `docker.sh` we upload the ontology file that is stored in `/
 $ YOUR_PATH/summer-fair
 
 # Creates dockers for triplestore and runs R algorithm
-$ sh ./src/fuseki/docker.sh 
+$ sh src/R/docker.sh 
 
 ```
 
@@ -143,15 +143,16 @@ $ sh ./src/fuseki/docker.sh
 $ YOUR_PATH/summer-fair
 
 # Granting permission to run the file
-$ chmod +x ./src/fuseki/docker.sh 
+$ chmod +x src/R/docker.sh 
 
 # Creates dockers for triplestore and runs R algorithm
-$ sh ./src/fuseki/docker.sh 
+$ sh src/R/docker.sh 
 ```
 
-Once the docker container is running you go to http://localhost:3030/mydataset you can access and query the ontology using Apache Fuseki UI.
+Once the docker container is running you go to http://localhost:3031 you can access and query the ontology using Apache Fuseki UI. (username: admin, password: admin). 
 
-Comment: should we add query examples? 
+For this tutorial we have uploaded the other dataset to triple store that is hosted on http://localhost:3030. 
+
 
 ## Algorithm
 
