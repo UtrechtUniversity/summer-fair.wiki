@@ -5,5 +5,6 @@
 - Research question
 
 ## Approach
+- FAIR
 
 ## Partners
