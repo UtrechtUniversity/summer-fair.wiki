@@ -21,4 +21,4 @@ SUMMERFAIR is a collaboration between:
 * [Wageningen Bioveterinary Research](https://www.wur.nl/en/Research-Results/Research-Institutes/Bioveterinary-Research/CRO/Epidemiology.htm)
 * [Wageningen Food & Biobased Research](https://www.wur.nl/nl/Onderzoek-Resultaten/Onderzoeksinstituten/food-biobased-research.htm?utm_source=(direct)&utm_medium=verkorte%20url&utm_campaign=verkorte%20url%20fbr%20home%20nl)
 
-The project is funded by [ZonMW] (https://www.zonmw.nl/nl/onderzoek-resultaten/geneesmiddelen/programmas/project-detail/antibiotica-resistentie-abr/summarizing-antimicrobial-transmission-data-to-enable-data-reanalysis-and-predictions-by-fair-data-u/)
+The project is funded by [ZonMW](https://www.zonmw.nl/nl/onderzoek-resultaten/geneesmiddelen/programmas/project-detail/antibiotica-resistentie-abr/summarizing-antimicrobial-transmission-data-to-enable-data-reanalysis-and-predictions-by-fair-data-u/)
