@@ -16,9 +16,9 @@
 
 
 # Introduction 
-Data sets on transmission experiments may vary in format, structure, syntax and semantics. It is difficult to combine these heterogeneous data sets, for example, to do reanalysis and meta-analysis. In the [SUMMERFAIR project](SUMMERFAIR) we integrate existing data sets on transmission experiments by using semantic web technologies.
+Data sets on transmission experiments may vary in format, structure, syntax and semantics. It is difficult to combine these heterogeneous data sets, for example, to do reanalysis and meta-analysis. In the [SUMMERFAIR project](SUMMERFAIR) we integrate existing data sets on transmission experiments by using [semantic web technologies](Ontology).
 
-We developed an [ontology](Ontology.md) that describes the main concepts and relations in the domain of transmission. By mapping existing data sets to the concepts in the ontology, the data sets are standardized and can be combined. The mapped data sets are represented as linked data triples.
+We developed an [ontology](../blob/master/docs/ontology) that describes the main concepts and relations in the domain of transmission. By mapping existing data sets to the concepts in the ontology, the data sets are standardized and can be combined. The mapped data sets are represented as linked data triples.
 
 ## Purpose of this tutorial
 In this tutorial we will show step by step how we integrate the datasets. In addition, we show how you can query and analyze the integrated datasets.
