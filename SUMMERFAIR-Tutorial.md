@@ -16,7 +16,7 @@
 
 
 # Introduction 
-Data sets on transmission experiments may vary in format, structure, syntax and semantics. It is difficult to combine these heterogeneous data sets, for example, to do reanalysis and meta-analysis. In the [SUMMERFAIR project](SUMMERFAIR.md) we integrate existing data sets on transmission experiments by using semantic web technologies.
+Data sets on transmission experiments may vary in format, structure, syntax and semantics. It is difficult to combine these heterogeneous data sets, for example, to do reanalysis and meta-analysis. In the [SUMMERFAIR project](SUMMERFAIR) we integrate existing data sets on transmission experiments by using semantic web technologies.
 
 We developed an [ontology](Ontology.md) that describes the main concepts and relations in the domain of transmission. By mapping existing data sets to the concepts in the ontology, the data sets are standardized and can be combined. The mapped data sets are represented as linked data triples.
 
@@ -72,7 +72,7 @@ See the [example mapping file](../blob/mapping_script/src/create_ontology/map_on
 
 ## Create semantically annotated dataset
 The mapping file is used in a python script to automatically create instances and populate the ontology.
-The created instances are represented as [RDF triples](Ontology.md), i.e. a semantically annotated data set, in the output folder.
+The created instances are represented as [RDF triples](Ontology), i.e. a semantically annotated data set, in the output folder.
 
 
 To run this process in a docker container follow these steps:
@@ -117,7 +117,7 @@ $ ls src/create_ontology/map_ontology/data/
 
 # Part II Analyses
 
-In this section we run the analyses. In order to work with the semantically annotated dataset we place it to triplestore. The local algorithm retrieves the data from the triplestore using SPARQL([Wikipedia link](https://en.wikipedia.org/wiki/SPARQL))
+In this section we run the analyses. In order to work with the semantically annotated dataset we place it to triplestore. The local algorithm retrieves the data from the triplestore using [SPARQL](SPARQL).
 
 ## Triplestore 
 
