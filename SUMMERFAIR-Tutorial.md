@@ -105,7 +105,7 @@ $ docker run --name algorithm -v  "$(pwd)/src/create_ontology/map_ontology/data:
 For this tutorial use:
 ```
 # Same command with paths to the example files
-$ docker run --name algorithm -v "$(pwd)/src/create_ontology/map_ontology/data:/map/data" mapscript --config result_new.yml --filename data_maldi_UU_2_updated.xlsx
+$ docker run --name algorithm -v  "$(pwd)/src/create_ontology/map_ontology/data:/map/data" mapscript  --config mapping_datasetB.yml  --filename  final_decision_swabs.xlsx 
 
 ```
 5.  As the result the semantically annotated dataset with filename `populated_ont.ttl` should be create in folder `/src/create_ontology/map_ontology/data`You can check if the file is created. `ls` allows you to check the content of the folder without entering the folder. 
