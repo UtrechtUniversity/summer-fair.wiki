@@ -41,7 +41,7 @@ You do not need to install any other software.
 
 # Part I: Data preparation and mapping
 ## Data preprocessing 
-The example [data set](../blob/master/src/create_ontology/map_ontology/data/sample1_original.xlsx) is in tabular format  
+The example [data set](../blob/master/data/examples/sample1_original.xlsx) is in tabular format  
 The columns in this dataset will be mapped to concepts in the ontology. In order to perform this mapping the dataset should be in the right format.
 
 This implies that:
@@ -50,7 +50,7 @@ This implies that:
 - preferably, single column headers are related to a single variable
 - if multiple column headers are related to a single variable, these should be a consecutive sequence
 
-The example files show how the [original data set](../blob/master/src/create_ontology/map_ontology/data/sample1_original.xlsx) is converted to a [preprocessed data set](../blob/master/src/create_ontology/map_ontology/data/sample1_modified.xlsx).
+The example files show how the [original data set](../blob/master/data/examples/sample1_original.xlsx) is converted to a [preprocessed data set](../blob/master/src/create_ontology/map_ontology/data/sample1_modified.xlsx).
 
 
 ## Mapping file
@@ -60,14 +60,14 @@ The [ontology](../blob/master/src/create_ontology/map_ontology/trans_ont.owl) is
 Important classes in our ontology are **Experiment**, **Measurement**, **Host** and **Environment**.
 
 The columns in a data set with the right format are mapped to the concepts in the ontology. 
-The mapping is specified in a yaml file, see the [example mapping file](../blob/master/src/create_ontology/map_ontology/data/sample1_mapping.yml). 
+The mapping is specified in a yaml file, see the [example mapping file](../blob/master/data/examples/sample1_mapping.yml). 
 Note that in some cases, a consecutive sequence of columns can be mapped to one concept, for example multiple sample results. 
 In the mapping file this is expressed as '.&ast;' 
 
 The main class in the ontology is the **Measurement** class.
 It represents any type of measurement during the experiment (e.g. swab sample, bootsock sample, weight of host or weight of swab). 
 If the dataset contains more than one type of Measurement, then in the mapping template we need to copy all its attributes of the Measurement class. 
-See the [example mapping file](../blob/master/src/create_ontology/map_ontology/data/sample2_mapping.yml) for the [example dataset](../blob/master/src/create_ontology/map_ontology/data/sample2.xlsx).
+See the [example mapping file](../blob/master/data/examples/sample2_mapping.yml) for the [example dataset](../blob/master/data/examples/sample2.xlsx).
 
 
 ## Create semantically annotated dataset
