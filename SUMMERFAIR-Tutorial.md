@@ -50,7 +50,7 @@ This implies that:
 - preferably, single column headers are related to a single variable
 - if multiple column headers are related to a single variable, these should be a consecutive sequence
 
-The example files show how the [original data set](../blob/master/data/examples/sample1_original.csv) is converted to a [preprocessed data set](../blob/master/src/create_ontology/map_ontology/data/examples/sample1_modified.csv).
+The example files show how the [original data set](../blob/master/data/examples/sample1_original.csv) is converted to a [preprocessed data set](../blob/master/data/examples/sample1_modified.csv).
 
 
 ## Mapping file
