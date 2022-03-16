@@ -183,8 +183,8 @@ The `get.data` function runs the query in [`src/R/Query.R`](../blob/master/src/R
 In this example we are working with two triplestores, that both have dataet called 'mydataset', however note that they dont share the data.
 ```
 # get data ####
-localA<- get.data("http://localhost:3031/mydataset")
-localB<- get.data("http://localhost:3030/mydataset")
+dataA<- get.data("http://localhost:3031/mydataset")
+dataB<- get.data("http://localhost:3030/mydataset")
 ```
 
 ### Rules for data transforms
@@ -196,8 +196,7 @@ Rules used in this tutorial are:
 Rules can be written by a user following the principle of the rules as shown in [`DataManipulationRules.R`](https://github.com/UtrechtUniversity/summer-fair/blob/master/src/R/DataManipulationRules.R).
 
 ### Estimation
-Before running the estimation function, we need to check the data and choose the `var.id` ('sample_result' or 'sample_measure'), `rule` (rule.sinceany.cutoff or  rule.sinceany.recode),  
- and `contlor` ( '0' or '') variables in get.local.trasmission() function:
+Before running the estimation function, we need to check the data and choose the `var.id` ('sample_result' or 'sample_measure'), `rule` (rule.sinceany.cutoff or  rule.sinceany.recode) and `contlor` ( '0' or '') variables in get.local.trasmission() function:
 ```
 get.local.transmission <- function(dataA){
 
