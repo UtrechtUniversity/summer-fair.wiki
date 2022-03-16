@@ -41,7 +41,7 @@ You do not need to install any other software.
 
 # Part I: Data preparation and mapping
 ## Data preprocessing 
-The example [data set](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_original.xlsx) is in tabular format  
+The example [data set](../blob/master/src/create_ontology/map_ontology/data/sample1_original.xlsx) is in tabular format  
 The columns in this dataset will be mapped to concepts in the ontology. In order to perform this mapping the dataset should be in the right format.
 
 This implies that:
@@ -50,24 +50,24 @@ This implies that:
 - preferably, single column headers are related to a single variable
 - if multiple column headers are related to a single variable, these should be a consecutive sequence
 
-The example files show how the [original data set](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_original.xlsx) is converted to a [preprocessed data set](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_modified.xlsx).
+The example files show how the [original data set](../blob/master/src/create_ontology/map_ontology/data/sample1_original.xlsx) is converted to a [preprocessed data set](../blob/master/src/create_ontology/map_ontology/data/sample1_modified.xlsx).
 
 
 ## Mapping file
 In order to transform the transmission dataset in .xlsx or .csv format to the ontology (semantically annotated dataset) we use the mappings. Mappings  are represented in [yaml format](https://en.wikipedia.org/wiki/YAML) and specify which property from ontology schema has a corresponding column header in the dataset.
 
-The [ontology](../blob/mapping_script/src/create_ontology/map_ontology/trans_ont.owl) is an empty data model, which comprises the main classes in the domain, the properties and the relations between these concepts.
+The [ontology](../blob/master/src/create_ontology/map_ontology/trans_ont.owl) is an empty data model, which comprises the main classes in the domain, the properties and the relations between these concepts.
 Important classes in our ontology are **Experiment**, **Measurement**, **Host** and **Environment**.
 
 The columns in a data set with the right format are mapped to the concepts in the ontology. 
-The mapping is specified in a yaml file, see the [example mapping file](../blob/mapping_script/src/create_ontology/map_ontology/data/sample1_mapping.yml). 
+The mapping is specified in a yaml file, see the [example mapping file](../blob/master/src/create_ontology/map_ontology/data/sample1_mapping.yml). 
 Note that in some cases, a consecutive sequence of columns can be mapped to one concept, for example multiple sample results. 
 In the mapping file this is expressed as '.&ast;' 
 
 The main class in the ontology is the **Measurement** class.
 It represents any type of measurement during the experiment (e.g. swab sample, bootsock sample, weight of host or weight of swab). 
 If the dataset contains more than one type of Measurement, then in the mapping template we need to copy all its attributes of the Measurement class. 
-See the [example mapping file](../blob/mapping_script/src/create_ontology/map_ontology/data/sample2_mapping.yml) for the [example dataset](../blob/mapping_script/src/create_ontology/map_ontology/data/sample2.xlsx).
+See the [example mapping file](../blob/master/src/create_ontology/map_ontology/data/sample2_mapping.yml) for the [example dataset](../blob/master/src/create_ontology/map_ontology/data/sample2.xlsx).
 
 
 ## Create semantically annotated dataset
@@ -123,9 +123,9 @@ In this section we run the analyses. In order to work with the semantically anno
 
 Triplestore is a database for data in triple format. A triplestore allows us to store our data and retrieve it through semantic queries.
 
-In the script [docker.sh](https://github.com/UtrechtUniversity/summer-fair/blob/mapping_script/src/fuseki/docker.sh) the first step is to upload data to the triplestore. 
+In the script [docker_triplestore.sh](https://github.com/UtrechtUniversity/summer-fair/blob/master/src/R/docker_triplestore.sh) the first step is to upload data to the triplestore. 
 Our triplestore of choice is [Apache Jena Fuseki](https://jena.apache.org/documentation/fuseki2/). 
-In the shell script `docker.sh` we upload the ontology file that is stored in `/src/create_ontology/map_ontology/data` to `mydataset` database in the triplestore. 
+In the shell script `docker_triplestore.sh` we upload the ontology file that is stored in `/src/create_ontology/map_ontology/data` to `mydataset` database in the triplestore. 
 
 **For Windows**:
 ```
@@ -133,7 +133,7 @@ In the shell script `docker.sh` we upload the ontology file that is stored in `/
 $ YOUR_PATH/summer-fair
 
 # Creates dockers for triplestore and runs R algorithm
-$ sh src/R/docker.sh 
+$ sh src/R/docker_triplestore.sh 
 
 ```
 
@@ -143,41 +143,48 @@ $ sh src/R/docker.sh
 $ YOUR_PATH/summer-fair
 
 # Granting permission to run the file
-$ chmod +x src/R/docker.sh 
+$ chmod +x src/R/docker_triplestore.sh 
 
 # Creates dockers for triplestore and runs R algorithm
-$ sh src/R/docker.sh 
+$ sh src/R/docker_triplestore.sh 
 ```
 
 Once the docker container is running you go to http://localhost:3031 you can access and query the ontology using Apache Fuseki UI. (username: admin, password: admin). 
 
-For this tutorial we have uploaded the other dataset to triple store that is hosted on http://localhost:3030. 
+For this tutorial we have uploaded the other dataset to triplestore that is hosted on http://localhost:3030. 
 
 
 ## Algorithm
 
 In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. This is coded in R and you will need R-scripts in the folder `./src/R`. 
 
-The R-script '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summer-fair/blob/d16057a71b340df809f1f00e1712afd832fc7a55/src/R/TutorialAlgorithms.R)' contains a full example in which the local algorithm is used on two data sets and combined using a meta-analysis. 
+The R-script [`TutorialAlgorithmDocker.R`](../blob/master/src/R/TutorialAlgorithmDocker.R) contains a full example in which the local algorithm is used on two data sets and combined using a meta-analysis. The script is adapted to be run in Docker container, do not try to run it in Rstudio. In case you would like to run the script in Rstudio, analyze each step of algorithm and check environmental variables, then use [`TutorialAlgorithms.R`](../blob/master/src/R/TutorialAlgorithms.R).
 
-* Open R and the file '[`TutorialAlgorithms.R`](https://github.com/UtrechtUniversity/summer-fair/blob/d16057a71b340df809f1f00e1712afd832fc7a55/src/R/TutorialAlgorithms.R)' 
+```
+# Run R script within r-studio container 
 
+$ docker build -t rproject . -f src/R/Dockerfile  # installing R and the libraries takes about 4 minutes
 
+$ docker run --name algorithm_combined -v  "$(pwd)/src/R:/usr/local/src/myscripts"  rproject
+```
 ### Sourcing required R-scripts
+The script [`TutorialAlgorithmDocker.R`](../blob/master/src/R/TutorialAlgorithmDocker.R), that we run in docker container, sources the following R scripts:
 ```
 # source required R scripts  ####
 # scripts should be in subfolder "src/R" 
-source("src/R/DataManipulationRules.R")    #Data manipulation rules are pre- or user defined
-source("src/R/LocalAlgorithm.R")           #Estimation methods
-source("src/R/Query.r")                    #Query function
+source("DataManipulationRules.R")    #Data manipulation rules are pre- or user defined
+source("LocalAlgorithm.R")           #Estimation methods
+source("GlobalAlgorithm.R")          #
+source("Query.R")                    #Query function
 ```
 
 ### Loading a data set
-The `get.data` function runs the query in `src/R/Query.r` on the populated ontology in the triple store. Data set 'datasetA' is located for example in "http://localhost:3030/datasetA". 
-Adapt code below to specify the name of the data set in your triplestore.
+The `get.data` function runs the query in [`src/R/Query.R`](../blob/master/src/R/Query.R) on the populated ontology in the triplestore. Data set 'mydataset' is located  in [http://localhost:3031/mydataset](http://localhost:3031/mydataset). 
+In this example we are working with two triplestores, that both have dataet called 'mydataset', however note that they dont share the data.
 ```
 # get data ####
-dataA<- get.data("http://localhost:3030/datasetA")
+localA<- get.data("http://localhost:3031/mydataset")
+localB<- get.data("http://localhost:3030/mydataset")
 ```
 
 ### Rules for data transforms
@@ -186,31 +193,35 @@ The function `analyseTransmission` requires a "rule" to transform data into infe
 Rules used in this tutorial are:
 * rule.sinceany.cutoff: Determine negative and positive by a cut-off (to be specified as parameter `cutoff`). All sampling times are considered positive after first positive 
 * rule.sinceany.recode: Determine negative and positive by a code (to be specified as parameter `codesposnegmiss`). All sampling times are considered positive after first positive 
-Once the docker container is running you go to http://localhost:3030/mydataset you can access and query the ontology using Apache Fuseki UI.
-Rules can be written by a user following the principle of the rules as shown in [`DataManipulationRules.R`](https://github.com/UtrechtUniversity/summer-fair/blob/973f15e8d84d24c6fce554eac7738bfe0bcd78a6/src/R/DataManipulationRules.R).
+Rules can be written by a user following the principle of the rules as shown in [`DataManipulationRules.R`](https://github.com/UtrechtUniversity/summer-fair/blob/master/src/R/DataManipulationRules.R).
 
 ### Estimation
+Before running the estimation function, we need to check the data and choose the `var.id` ('sample_result' or 'sample_measure'), `rule` (rule.sinceany.cutoff or  rule.sinceany.recode),  
+ and `contlor` ( '0' or '') variables in get.local.trasmission() function:
 ```
-#run analysis over data set A
-localA <- analyseTransmission(inputdata = dataA,           #data set
-                              rule = rule.sinceany.cutoff, #rule to determine infection status
-                              var.id = c("sample_measure"),#variable defining infection status
-                              method = "glm",              #estimation method
-                              cutoff = 0,                  #cutoff value for infection status
-                              preventError = TRUE,         #TRUE = remove entries with > 1 case but FOI = 0
-                              covars = "treatment",        #co variants 
-                              reference = "control",       #reference category for multivariable estimation
-                              control = "0")               #value of control treatment
-#run analysis over data set B
-localB<- analyseTransmission(inputdata = dataB,            #data set
-                             rule = rule.sinceany.recode,  #rule to determine infection status
-                             var.id = c("sample_result"),  #variable defining infection status
-                             method = "glm",               #estimation method
-                             codesposnegmiss = c("+","-","NA"), #values determining infection status pos, neg of missing
-                             preventError = TRUE,          #TRUE = remove entries with > 1 case but FOI = 0
-                             covars = "treatment",         #co variants 
-                             reference = "control",        #reference category for multivariable estimation
-                             control = "")                 #value of control treatment
+get.local.transmission <- function(dataA){
+
+  var.id = ifelse(all(is.na(dataA$sample_measure)), c("sample_result"), c("sample_measure"))
+  control = ifelse(any(grepl('0',dataA$treatment)),"0","")
+  rule = ifelse(all(is.na(dataA$sample_measure)), rule.sinceany.recode, rule.sinceany.cutoff)
+  ...
+```
+Once all the variables are assigned, we can run the estimation calculations: 
+
+```
+# Function that runs analysis over the datasets
+
+analyseTransmission(inputdata = dataA, #data set
+     rule = rule, #rule to determine infection status . For example, rule.sinceany.cutoff or  rule.sinceany.recode
+     var.id = var.id,  #variable defining infection status ('sample_result' or 'sample_measure')
+     method = "glm", #estimation method 
+     cutoff = 0, #cutoff value for infection status
+     codesposnegmiss = c("+","-","NA"), #values determining infection status pos, neg of missing
+     preventError = TRUE, #TRUE = remove entries with > 1 case but FOI = 0
+     covars = "treatment", #co variants
+     reference = "control", #reference category for multivariable estimation
+     control = control))   #value of control treatment
+                  }
 ```
 ### Output of local algorithm into meta analysis
 Output of this analysis is the S3 Object produced by the function `glm`. These can be combined in the global algorithm performing a meta analysis.
@@ -222,3 +233,5 @@ print(metaana)
 forest.meta(metaana)
 funnel.meta(metaana,studlab=TRUE,contour = c(0.9, 0.95, 0.99))
 ```
+
+As the result in folder `src/R` we can see the 'CombinedResult.png' plot for the combined analysis of two studies. 
