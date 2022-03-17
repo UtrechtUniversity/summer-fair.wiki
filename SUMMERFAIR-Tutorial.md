@@ -153,10 +153,10 @@ In the shell script `docker_triplestore.sh` we upload the ontology file that is 
 **For Windows**:
 ```
 # You need still be in the root folder
-$ YOUR_PATH/summer-fair
+YOUR_PATH/summer-fair
 
 # Creates dockers for triplestore and runs R algorithm
-$ sh src/R/docker_triplestore.sh 
+./src/R/docker_triplestore.sh 
 
 ```
 
