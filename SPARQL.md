@@ -24,3 +24,5 @@ WHERE
   }
 
 ```
+
+The query that we run for the [tutorial](SUMMERFAIR-Tutorial) can be found in [Query.R](../blob/master/src/R/Query.R).
