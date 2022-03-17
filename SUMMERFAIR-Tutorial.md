@@ -36,8 +36,11 @@ In this tutorial we will use the example data sets and mapping file that are inc
 Make sure you have installed [Docker](https://en.wikipedia.org/wiki/Docker_(software)).
 Installation instructions depend on the operating system and can be found [here](https://docs.docker.com/get-docker/). 
 
+Note: For **Windows users** you might need install the linux kernel. If you follow the docker installation instructions, it redirects you to the page where you can install it. 
+
 We use Docker to package our application and install all the necessary software and libraries. 
 You do not need to install any other software. 
+
 
 # Part I: Data preparation and mapping
 ## Data preprocessing 
