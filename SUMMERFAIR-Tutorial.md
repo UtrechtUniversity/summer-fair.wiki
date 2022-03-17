@@ -70,17 +70,19 @@ If the dataset contains more than one type of Measurement, then in the mapping t
 See the [example mapping file](../blob/master/data/examples/sample2_mapping.yml) for the [example dataset](../blob/master/data/examples/sample2.csv).
 
 
+The empty mapping file template can be found here [mapping file template](../blob/master/create_ontology/map_ontology/data/mapping_file.yml) and needs to be filled in by a reseacher. 
 ## Create semantically annotated dataset
 The mapping file is used in a python script to automatically create instances and populate the ontology.
 The created instances are represented as [RDF triples](Ontology), i.e. a semantically annotated data set, in the output folder.
 
+Save both the mapping file and the dataset either in `data/examples folder` or in `create_ontology/map_ontology/` as only these folders are visible to docker. 
 
 To run this process in a docker container follow these steps:
 
 * For macOS/Linux users just enter the commands in the terminal. 
 * For Windows: Press Windows+R to open the Run dialog box, and then type “powershell” in the text box
 
-1. Start docker *is this necessary?
+1. Start docker
 
 2. Open the terminal at the root folder. Or open the terminal and go to root folder.
 ```
@@ -90,8 +92,6 @@ $ pwd
 # The last mentioned folder in the path should be summer-fair
 $ YOUR_PATH/summer-fair
 ```
-
-
 
 3. Build the image using the Dockerfile located in **src/create_ontology/map_ontology/**. This takes about 15-30 seconds.
 ```
@@ -105,7 +105,7 @@ $ docker run --name algorithm -v  "$(pwd)/src/create_ontology/map_ontology/data:
 For this tutorial use:
 ```
 # Same command with paths to the example files
-$ docker run --name algorithm -v  "$(pwd)/src/create_ontology/map_ontology/data:/map/data" mapscript  --config mapping_datasetB.yml  --filename  final_decision_swabs.xlsx 
+$ docker run --name mapping -v  "$(pwd)/src/create_ontology/map_ontology/data:/map/data" mapscript  --config mapping_datasetB.yml  --filename  final_decision_swabs.xlsx 
 
 ```
 5.  As the result the semantically annotated dataset with filename `populated_ont.ttl` should be create in folder `/src/create_ontology/map_ontology/data`You can check if the file is created. `ls` allows you to check the content of the folder without entering the folder. 
@@ -113,6 +113,29 @@ You still stay at root folder.
 ```
 
 $ ls src/create_ontology/map_ontology/data/
+```
+**Note**:
+
+You build the docker **image** with `docker build` command and can rerun it multiple times. However `docker run --name some_name` build the **container** and you can only run it once. If you want to rerun the container with the same name you first need to remove it, otherwise you need to change the container name. 
+
+You can remove docker image or container through interface or with the following commands:
+```
+# Remove docker container by name 
+$  docker rm NAME_OF_CONTAINER
+
+# Remove all docker container 
+$ docker rm -f $(docker ps -a -q) 
+
+# Remove image by name
+$  docker rmi NAME_OF_IMAGE
+
+# Remove all docker images 
+$ docker rmi -f $(docker images -aq)
+
+# For our example we can remove the container and image that create the ontology 
+$ docker rm  mapping
+$ docker rmi mapscript
+
 ```
 
 # Part II Analyses
