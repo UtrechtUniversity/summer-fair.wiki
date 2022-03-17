@@ -25,4 +25,32 @@ WHERE
 
 ```
 
+The SPARQL query retrieves all hosts that have '+' in sample result and have the pathogen name detected:
+```
+
+PREFIX : <http://www.semanticweb.org/trans_experiment#>
+
+SELECT ?ex_day ?group ?host_id ?sample_result ?pathogen_name WHERE {
+  ?experiment a :Experiment;
+              :experimentDay ?ex_day;
+              :hasMeasurement ?measurement.
+
+  ?measurement a :Measurement;
+               :hasHost ?host;
+               :hasSample ?sample.
+               
+  ?host :id ?host_id;                  
+        :locatedIn ?env.
+        
+  ?env  :groupNumber ?group.
+  
+  ?sample :hasResult ?sample_result;
+          :hasPathogen ?pathogen.
+
+  ?pathogen :name ?pathogen_name 
+
+FILTER(strStarts(?sample_result,'+') && ?pathogen_name!= "") 
+}
+```
+
 The query that we run for the [tutorial](SUMMERFAIR-Tutorial) can be found in [Query.R](../blob/master/src/R/Query.R).
