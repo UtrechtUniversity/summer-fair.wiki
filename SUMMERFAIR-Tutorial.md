@@ -174,7 +174,7 @@ $ sh src/R/docker_triplestore.sh
 
 Once the docker container is running you go to http://localhost:3031 and access and query the ontology using Apache Fuseki UI. (username: admin, password: admin). 
 
-For this tutorial we have uploaded the other [semantically annotated dataset](../blob/master/src/create_ontology/map_ontology/data/populated_ont_B.ttl) to triplestore that is hosted on http://localhost:3030. 
+For this tutorial we have uploaded the other [semantically annotated dataset](../blob/master/src/create_ontology/map_ontology/data/populated_ont_A.ttl) to triplestore that is hosted on http://localhost:3030. 
 
 
 ## Algorithm
