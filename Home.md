@@ -1,8 +1,9 @@
 # Welcome to the WIKI of the SUMMERFAIR project
 This wiki contains information on the project, the ontology for transmission data and algorithms for analyzing transmission data
 
-* the SUMMERFAIR project 
-* Tutorial on the ontology for transmission data
+* [Ontology](https://github.com/UtrechtUniversity/summer-fair/wiki/Ontology) - some generic information
+* [SUMMERFAIR project](https://github.com/UtrechtUniversity/summer-fair/wiki/SUMMERFAIR) 
+* [Tutorial](https://github.com/UtrechtUniversity/summer-fair/wiki/SUMMERFAIR)  on the ontology for transmission data
 *
 
 
