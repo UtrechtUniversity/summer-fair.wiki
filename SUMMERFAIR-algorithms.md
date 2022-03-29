@@ -1,4 +1,4 @@
-# Algorithm
+# Local Algorithm
 
 In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. This is coded in R and you will need R-scripts in the folder `./src/R`. 
 
@@ -66,7 +66,7 @@ analyseTransmission(inputdata = dataA, #data set
      control = control))   #value of control treatment
                   }
 ```
-### Output of local algorithm into meta analysis
+# Output of local algorithm into meta analysis
 Output of this analysis is the S3 Object produced by the function `glm`. These can be combined in the global algorithm performing a meta analysis.
 ```
 #combine estimates of control group with standard meta-analysis techniques ####
