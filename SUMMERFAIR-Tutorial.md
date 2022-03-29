@@ -11,7 +11,6 @@
 - [Create semantically annotated dataset](#Create-semantically-annotated-dataset)
 
 [Triplestore](#Triplestore)
-- [Triplestore](#Triplestore)
 
 
 # Introduction 
