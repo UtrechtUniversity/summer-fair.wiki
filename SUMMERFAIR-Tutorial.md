@@ -174,4 +174,4 @@ Once the docker container is running you go to http://localhost:3031 and access 
 
 For this tutorial we have uploaded the other [semantically annotated dataset](../blob/master/src/create_ontology/map_ontology/data/populated_ont_A.ttl) to triplestore that is hosted on http://localhost:3030. 
 
-
+This can be used in the [tutorial for algorithms](https://github.com/UtrechtUniversity/summer-fair/wiki/SUMMERFAIR-algorithms-tutorial).
