@@ -1,3 +1,10 @@
+# Introduction
+
+The use of the ontology is flexible and researchers can write their own analyses scripts or algorithms. Nevertheless the SUMMERFAIR project also provides a set of predefined (but adaptable) algorithms. The algorithms are divided into local algorithms run locally with the data owner producing aggregated measures, and a global algorithm which is a meta-analysis. 
+The local algorithms exist of 
+1. data manipulation rules to transform queried data such that transmission parameters can be substracted (for example interpretation of positive and negative samples to obtain numbers of susceptible, infectious, recovered and cases). 
+2. an estimation procedure (for example a glm) 
+
 # Local Algorithm
 
 In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. This is coded in R and you will need R-scripts in the folder `./src/R`. 
