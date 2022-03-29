@@ -3,6 +3,7 @@ This wiki contains information on the project, the ontology for transmission dat
 
 * [SUMMERFAIR project](https://github.com/UtrechtUniversity/summer-fair/wiki/SUMMERFAIR) 
 * [Tutorial](https://github.com/UtrechtUniversity/summer-fair/wiki/SUMMERFAIR-Tutorial)  on the ontology for transmission data
+* [Tutorial](https://github.com/UtrechtUniversity/summer-fair/wiki/SUMMERFAIR-Tutorial)  on algorithms for transmission data
 
 Background information on ontologies and SPARQL
 * [Ontology](https://github.com/UtrechtUniversity/summer-fair/wiki/Ontology) 
