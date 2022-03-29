@@ -1,17 +1,10 @@
-# The SUMMERFAIR project
-## Introduction
-Clonal spread of antimicrobial resistant (AMR) bacteria in hospitals and in livestock flocks is the major driver for the spread of AMR even with prudent use of antimicrobials. Evaluation and development of Interventions targeted at the clonal spread of AMR require quantification of the transmission between patients and animals. Due to the immense number of AMR-gene and bacterium species combinations, it is impossible to test all situations. Reuse and combination of existing data can improve estimation of transmission parameters and predict outcomes of yet unobserved situations. This will allow acceleration of innovation, increase precision of estimation, reduce experimental animals and enhance risk assessment of the spread of AMR in human and animal populations. 
-Reuse of transmission data is, however, hampered by a lack of standardizations of data storage and metadata, as well as a lack of algorithms to combine existing data sets. 
+# Welcome to the WIKI of the SUMMERFAIR project
+This wiki contains information on the project, the ontology for transmission data and algorithms for analyzing transmission data
 
-# Approach 
-## Ontology and federated data analysis 
-This project will target these two gaps in methodology. This project will define a domain ontology, which is a common language such that data can be accessed by generic algorithms. The ontology will be developed based on current informal standards, and presented and discussed through on-line consultation with national and international experts in transmission.  Algorithms for combined data analyses will be developed. Local algorithm will produce aggregate estimates and metadata under local control (i.e. “within the walls of the institute” of the data owner) and report these to a global algorithm, which can use these local estimates to produce estimates based on combinations of the output of the local algorithm. The global algorithm will, thus, only be fed with by design anonymized aggregate information, which will prevent the need of transfer of confidential or  privacy sensitive data.
-Collaboration with international partners will be conducted by on-line consultation during the design of the domain ontology. The results of the project will be disseminated through  education, as well as by scientific publications and conferences.
+* the SUMMERFAIR project 
+* Tutorial on the ontology for transmission data
+*
 
-
-## Case studies
-Two case studies will be conducted as proof-of-principle, but can already have impact on the spread of AMR in the Netherlands. Hospital data of IC units will be used to determine transmission dynamics of specific AMR pathogens, which have not  yet been observed, and the effect of hygiene on the transmission will be investigated for AMR resistant and sensitive bacteria. From animal experimental data of the spread of AMR in poultry, a case study will try a more precise estimation of the contagiousness and susceptibility to colonization of chickens, as well as predicting the effect of interventions against the spread in different bacterial species and AMR genes, that are currently not yet tested. For these case studies, the project will take care that data are stored findable and accessible. The development of the ontology and algorithms will make these data also accessible, interoperable and reusable (FAIR). 
- 
 
 ## Partners
 SUMMERFAIR is a collaboration between:
