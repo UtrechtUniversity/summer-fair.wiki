@@ -27,7 +27,7 @@ WHERE
 
 The SPARQL query retrieves host's id, experiment day and sample result, where sample has '+' in sample result
 
-``````
+```
 PREFIX : <http://www.semanticweb.org/trans_experiment#> 
 SELECT  ?ex_day  ?host_id ?sample_result
 WHERE {
@@ -42,10 +42,10 @@ WHERE {
 FILTER(strStarts(?sample_result,'+')) }
 
 
-
-The SPARQL query retrieves all hosts that have '+' in sample result and have the pathogen name detected:
 ```
+The SPARQL query retrieves host's id, experiment day, sample result and pathogen name, where sample has '+' in sample result and pathogen was detected.
 
+```
 PREFIX : <http://www.semanticweb.org/trans_experiment#>
 
 SELECT ?ex_day ?group ?host_id ?sample_result ?pathogen_name WHERE {
