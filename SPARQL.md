@@ -38,7 +38,7 @@ WHERE {
 	    :hasHost 	?Host; 
 		    :hasSample ?Sample. 
 ?Host  :id 	?host_id.
-?Sample :hasResult ?sample_result; 
+?Sample :result ?sample_result; 
 FILTER(strStarts(?sample_result,'+')) }
 
 
@@ -62,7 +62,7 @@ SELECT ?ex_day ?group ?host_id ?sample_result ?pathogen_name WHERE {
         
   ?Env  :groupNumber ?group.
   
-  ?Sample :hasResult ?sample_result;
+  ?Sample :result ?sample_result;
           :hasPathogen ?Pathogen.
 
   ?Pathogen :name ?pathogen_name 
