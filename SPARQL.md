@@ -9,18 +9,17 @@ SPARQL queries consist of a three blocks:
     - SELECT: variables to appear in the query result
     - WHERE:  triple patterns to match against the data graph
 
-The following SPARQL query retrieves all infected chickens in the data set for dataset [populated_ont_B](../blob/master/src/create_ontology/map_ontology/data/populated_ont_B.ttl):
+The following SPARQL query retrieves all inoculated hosts in the data set for dataset [populated_ont_B](../blob/master/src/create_ontology/map_ontology/data/populated_ont_B.ttl):
 
 ```
 PREFIX       : <http://www.semanticweb.org/trans_experiment#>
 
-
-SELECT ?chicken ?chickenID
+SELECT ?host ?hostID
        
 WHERE
   {
-    ?chicken :id ?chickenID.
-    ?chicken :inoculationStatus 'I' . # 'I' in the dataset stand for 'Inoculated' 
+    ?host :id ?hostID.
+    ?host :inoculationStatus 'I' . # 'I' in the dataset stand for 'Inoculated' 
   }
 
 ```
@@ -29,6 +28,7 @@ The SPARQL query retrieves host's id, experiment day and sample result, where sa
 
 ```
 PREFIX : <http://www.semanticweb.org/trans_experiment#> 
+
 SELECT  ?ex_day  ?host_id ?sample_result
 WHERE {
 ?Experiment   a 	:Experiment; 
