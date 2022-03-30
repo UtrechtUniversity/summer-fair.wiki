@@ -25,29 +25,47 @@ WHERE
 
 ```
 
+The SPARQL query retrieves host's id, experiment day and sample result, where sample has '+' in sample result
+
+``````
+PREFIX : <http://www.semanticweb.org/trans_experiment#> 
+SELECT  ?ex_day  ?host_id ?sample_result
+WHERE {
+?Experiment   a 	:Experiment; 
+	 	:experimentDay 	?ex_day; 
+                   :hasMeasurement 	?Measurement. 
+?Measurement    a 	:Measurement; 
+	    :hasHost 	?Host; 
+		    :hasSample ?Sample. 
+?Host  :id 	?host_id.
+?Sample :hasResult ?sample_result; 
+FILTER(strStarts(?sample_result,'+')) }
+
+
+
 The SPARQL query retrieves all hosts that have '+' in sample result and have the pathogen name detected:
 ```
 
 PREFIX : <http://www.semanticweb.org/trans_experiment#>
 
 SELECT ?ex_day ?group ?host_id ?sample_result ?pathogen_name WHERE {
-  ?experiment a :Experiment;
+  ?Experiment a :Experiment;
               :experimentDay ?ex_day;
-              :hasMeasurement ?measurement.
+              :hasMeasurement ?Measurement.
 
-  ?measurement a :Measurement;
-               :hasHost ?host;
-               :hasSample ?sample.
+  ?Measurement a :Measurement;
+               :hasHost ?Host;
+               :hasSample ?Sample.
                
-  ?host :id ?host_id;                  
-        :locatedIn ?env.
+  ?Host :id ?host_id;                  
+        :locatedIn ?Env.
         
-  ?env  :groupNumber ?group.
+  ?Env  :groupNumber ?group.
   
-  ?sample :hasResult ?sample_result;
-          :hasPathogen ?pathogen.
+  ?Sample :hasResult ?sample_result;
+          :hasPathogen ?Pathogen.
 
-  ?pathogen :name ?pathogen_name 
+  ?Pathogen :name ?pathogen_name 
 
 FILTER(strStarts(?sample_result,'+') && ?pathogen_name!= "") 
 }
