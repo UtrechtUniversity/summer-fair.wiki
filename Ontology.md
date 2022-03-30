@@ -62,4 +62,6 @@ Server     INFO  Started 2022/03/31 13:40:00 UTC on port 3030
 
 6. Click on query and you are ready to work with the ontology. 
 
-As an example, you can upload the [populated_ont_B]((../blob/master/src/create_ontology/map_ontology/data/populated_ont_B.ttl))(Right click-> Download file as -> Save) and run the sample queries from [SPARQL](SPARQL).
+As an example, you can upload the [populated_ont_B]((../blob/master/src/create_ontology/map_ontology/data/populated_ont_B.ttl)) and run the sample queries from [SPARQL](SPARQL).
+
+NOTE: To save the file with '.ttl' extension  `Right click-> Download file as -> Save`
