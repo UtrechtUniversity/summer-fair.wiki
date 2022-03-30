@@ -9,7 +9,7 @@ SPARQL queries consist of a three blocks:
     - SELECT: variables to appear in the query result
     - WHERE:  triple patterns to match against the data graph
 
-The following SPARQL query retrieves all infected chickens in the data set for dataset [populated_ont_B]((../blob/master/src/create_ontology/map_ontology/data/populated_ont_B.ttl)):
+The following SPARQL query retrieves all infected chickens in the data set for dataset [populated_ont_B](../blob/master/src/create_ontology/map_ontology/data/populated_ont_B.ttl):
 
 ```
 PREFIX       : <http://www.semanticweb.org/trans_experiment#>
