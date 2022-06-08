@@ -101,7 +101,7 @@ $ docker build . -t mapscript -f src/create_ontology/map_ontology/Dockerfile
 4.	Run the container. Note: here you need to pass arguments for the script (**--config** - mapping file and **--filename** - dataset file (.csv or .xlsx))
 
 ```
-$ docker run --name algorithm -v  "$(pwd)/src/create_ontology/map_ontology/data:/map/data" mapscript  --config PATH_TO_MAP_FILE --filename  PATH_TO_DATA
+$ docker run --name mapping -v  "$(pwd)/src/create_ontology/map_ontology/data:/map/data" mapscript  --config PATH_TO_MAP_FILE --filename  PATH_TO_DATA
 ```
 For this tutorial use:
 ```
