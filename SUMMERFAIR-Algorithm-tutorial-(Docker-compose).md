@@ -1,4 +1,4 @@
-In this tutorial we show how to run estimation algorithm from [algorithm tutorial](SUMMERFAIR-algorithms-tutorial) using [docker-compose.yml](../blob/master/docker-compose.yaml) file. 
+In this tutorial we show how to run estimation algorithm from [algorithm tutorial](SUMMERFAIR-algorithms-tutorial) using [docker-compose.yml](../blob/master/docker-compose.yml) file. 
 
 #### Prerequisites 
 
