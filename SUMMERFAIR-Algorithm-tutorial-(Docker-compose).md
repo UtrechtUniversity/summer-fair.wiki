@@ -3,7 +3,7 @@ In this tutorial we show how to run estimation algorithm from [algorithm tutoria
 #### Prerequisites 
 
 To run this tutorial we need to preprocess the dataset and have a mapping file filled in. 
-You can check [tutorial's](SUMMERFAIR-Tutorial) sections Data preparation and mapping.
+You can check [tutorial](https://github.com/UtrechtUniversity/summer-fair/wiki/SUMMERFAIR-Tutorial#Data-preparation-and-mapping) section Data preparation and mapping.
 
 ## Docker-compose file 
 Docker-compose allows us to run multiple services. In the docker-compose we run 3 docker images (services): 
