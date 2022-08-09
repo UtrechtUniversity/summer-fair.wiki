@@ -1,9 +1,9 @@
-In this tutorial we show how to run estimation algorithm from [algorithm tutorial](SUMMERFAIR-algorithms-tutorial) using [docker-compose.yaml](../blob/master/docker-compose.yaml) file. 
+In this tutorial we show how to run estimation algorithm from [algorithm tutorial](SUMMERFAIR-algorithms-tutorial) using [docker-compose.yml](../blob/master/docker-compose.yaml) file. 
 
 #### Prerequisites 
 
 To run this tutorial we need to preprocess the dataset and have a mapping file filled in. 
-You can check [tutorial's](SUMMERFAIR-Tutorial#Data preparation and mapping) sections Data preparation and mapping.
+You can check [tutorial's](SUMMERFAIR-Tutorial) sections Data preparation and mapping.
 
 ## Docker-compose file 
 Docker-compose allows us to run multiple services. In the docker-compose we run 3 docker images (services): 
