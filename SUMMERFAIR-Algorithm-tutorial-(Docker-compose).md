@@ -35,7 +35,7 @@ $ docker-compose build --build-arg CONFIG= %HERE IS CONFIG% --build-arg FILENAME
 
 # example of the build command, where config and filenames are stored in data subfolder of map_ontology folder
 
-docker-compose build --build-arg CONFIG=data/mapping_pilot.yaml --build-arg FILENAME=data/data_pilot.xlxs 
+docker-compose build --build-arg CONFIG=data/result_2.yml --build-arg FILENAME=data/results_exp3_r123_rfile.xlsx 
 ```
 5. Run docker-compose to initialize the containers 
 
