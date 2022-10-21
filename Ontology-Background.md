@@ -1,9 +1,7 @@
 ## Ontology
 An ontology is a conceptualization of a domain of interest. It describes which concepts are important in that domain, which properties they have and how they are related to other concepts. Ontologies are used as controlled vocabularies to standardize the data and knowledge within a domain.  
 
-In our project we developed an ontology to describe the domain of antimicrobial resistance.
 The ontology schema is the empty data model describing the conceptualization of the domain.
-See the [graphic representation](../blob/master/docs/ontology/schema.png) of the ontology schema and the ontology schema in [turtle format](../blob/master/docs/ontology/trans_experiment.owl).
 
 
 ## RDF triples
@@ -14,6 +12,21 @@ For example:
 ```
 E.Coli - is a - Pathogen
 Chicken123 - inoculationType - 'Infected'
+```
+
+## URI namespace and prefix
+Ontologies have a namespace, an identity space on the internet that is controlled by the authors. These namespaces have the form of a [Uniform Resource Identifier](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier). All concepts in the ontology are 
+described with their own URI.
+
+URIs enable concepts of the ontology to be found on the web. URIs are global and unique identifiers. This means that when any two terms anywhere on the web have the same URI, they are referring to the same concept.
+
+Domain names may change or dissapear over time. To ensure the sustainability of your ontology it is recommended to use a permanent URI service like [purl.org]() or [](). These services create a proxy URI which can then be redirected to wherever the ontology is stored at any point in time. If the ontology is moved, you just have to update its location without changing its permanent URI.
+
+For our Infection Transmission Ontology the namespace and concept URIs look like:
+```
+http://www.purl.org/infection_trans 
+http://www.purl.org/infection_trans#Pathogen
+http://www.purl.org/infection_trans#inoculationType    
 ```
 
 ## Semantically annotated data 

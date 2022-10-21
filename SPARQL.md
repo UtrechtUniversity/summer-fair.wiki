@@ -19,7 +19,7 @@ SELECT ?chicken ?chickenID
        
 WHERE
   {
-    ?chicken :id ?chicken_id   
+    ?chicken :id ?chicken_id   .
     ?chicken_id  :inoculationStatus 'Infected' .
   }
 
