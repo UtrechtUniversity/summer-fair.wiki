@@ -55,9 +55,29 @@ As an example, you can upload the [populated_ont_B]((../blob/master/src/create_o
 
 NOTE: To save the file with '.ttl' extension  `Right click-> Download file as -> Save`
 
-## Edit Ontology
+
+## Contribute to the Ontology
+We are very happy with any suggestions or contributions to improve the Infection Transmission Ontology.
+The easiest way to contribute is to submit an issue, and make your comments about contents, typos or any other suggestions.
+If you are comfortable with git and pull requests, you can also submit a pull request where you directly suggest changes to the content. 
+
+1. Fork the repository and clone it locally.
+2. Create a new branch in your desktop copy of this repository.
+3. [Edit](#edit-the-ontology) the ontology
+4. Commit the change in that branch.
+5. Push that branch to your fork of this repository on GitHub
+6. Submit a pull request from that branch to the main branch of the master repository.
+7. If you receive feedback, make changes on your desktop and push to your branch on GitHub: the pull request will update automatically.
 
 
+## Edit the Ontology
+1. Install an ontology editor like [Protégé](https://protege.stanford.edu/)
+2. Create a new branch in your desktop copy of this repository.
+3. Open the [ontology file](../blob/master/src/create_ontology/map_ontology/infection_trans.owl) in the editor 
+4. Edit the ontology in the editor
+5. Export the ontology as `infection_trans.owl`
+6. Commit the change in that branch
+7. Push that branch to your fork of this repository on GitHub
 
 
 
