@@ -6,7 +6,7 @@ The namespace is http://www.purl.org/infection_trans
 The Infection Transmission Ontology is registered in [BioPortal](https://bioportal.bioontology.org/ontologies/INFECTION_TRANS). You can download the ontology in multiple formats.
 
 ## Documentation
-In the [HTML documentation](https://htmlpreview.github.io/?https://github.com/UtrechtUniversity/summer-fair/blob/master/docs/index.html) you can find the definition of the concepts in Infection Transmission Ontology ontology.
+In the [HTML documentation](https://utrechtuniversity.github.io/summer-fair/) you can find the definition of the concepts in Infection Transmission Ontology ontology.
 
 See the [graphic representation](../blob/master/docs/ontology/schema.png) of the ontology schema and the ontology schema in [turtle format](../blob/master/docs/ontology/trans_experiment.owl).
 
@@ -78,6 +78,17 @@ If you are comfortable with git and pull requests, you can also submit a pull re
 5. Export the ontology as `infection_trans.owl`
 6. Commit the change in that branch
 7. Push that branch to your fork of this repository on GitHub
+
+
+## Update web documentation 
+
+The documentation was created using tool [Widico](https://github.com/dgarijo/Widoco). 
+
+The source file are located in [docs folder](https://github.com/UtrechtUniversity/summer-fair/tree/master/docs).
+
+We advise to manually update html files as [index.html](https://github.com/UtrechtUniversity/summer-fair/blob/master/docs/index.html), [sections/description-en.html](https://github.com/UtrechtUniversity/summer-fair/blob/master/docs/sections/description-en.html), [sections/introduction-en.html](https://github.com/UtrechtUniversity/summer-fair/blob/master/docs/sections/introduction-en.html) and [sections/references-en.html](https://github.com/UtrechtUniversity/summer-fair/blob/master/docs/sections/references-en.html).
+
+For files  as [sections/crossref-en.html](https://github.com/UtrechtUniversity/summer-fair/blob/master/docs/sections/crossref-en.html) and [sections/overview-en.html](https://github.com/UtrechtUniversity/summer-fair/blob/master/docs/sections/overview-en.html) we advise to run the [Widico](https://github.com/dgarijo/Widoco) tool and copy these files manually to a repository. 
 
 
 
