@@ -23,10 +23,10 @@ The script [`TutorialAlgorithmDocker.R`](../blob/master/src/R/TutorialAlgorithmD
 ```
 # source required R scripts  ####
 # scripts should be in subfolder "src/R" 
-source("DataManipulationRules.R")    #Data manipulation rules are pre- or user defined
-source("LocalAlgorithm.R")           #Estimation methods
-source("GlobalAlgorithm.R")          #
-source("Query.R")                    #Query function
+source("DataInterpretationRules.R")    #Data interpretation rules are pre- or user defined
+source("LocalAlgorithm.R")             #Estimation methods
+source("GlobalAlgorithm.R")            #
+source("Query.R")                      #Query function
 ```
 
 ### Loading a data set
@@ -44,7 +44,7 @@ The function `analyseTransmission` requires a "rule" to transform data into infe
 Rules used in this tutorial are:
 * rule.sinceany.cutoff: Determine negative and positive by a cut-off (to be specified as parameter `cutoff`). All sampling times are considered positive after first positive 
 * rule.sinceany.recode: Determine negative and positive by a code (to be specified as parameter `codesposnegmiss`). All sampling times are considered positive after first positive 
-Rules can be written by a user following the principle of the rules as shown in [`DataManipulationRules.R`](https://github.com/UtrechtUniversity/summer-fair/blob/master/src/R/DataManipulationRules.R).
+Rules can be written by a user following the principle of the rules as shown in [`DataInterpretationRules.R`](https://github.com/UtrechtUniversity/summer-fair/blob/master/src/R/DataInterpretationRules.R).
 
 ### Estimation
 Before running the estimation function, we need to check the data and choose the `var.id` ('sample_result' or 'sample_measure'), `rule` (rule.sinceany.cutoff or  rule.sinceany.recode) and `contlor` ( '0' or '') variables in get.local.trasmission() function:
