@@ -71,7 +71,7 @@ If the dataset contains more than one type of Measurement, then in the mapping t
 See the [example mapping file](../blob/master/data/examples/sample2_mapping.yml) for the [example dataset](../blob/master/data/examples/sample2.csv).
 
 
-The empty mapping file template can be found here [mapping file template](..blob/master/src/create_ontology/map_ontology/[mapping_file.yml](https://github.com/UtrechtUniversity/summer-fair/blob/master/src/create_ontology/map_ontology/mapping_file.yml) and needs to be filled in by a reseacher. 
+The empty mapping file template can be found here [mapping file template](..blob/master/src/create_ontology/map_ontology/mapping_file.yml)and needs to be filled in by a reseacher. 
 ## Create semantically annotated dataset
 The mapping file is used in a python script to automatically create instances and populate the ontology.
 The created instances are represented as [RDF triples](Ontology), i.e. a semantically annotated data set, in the output folder.
