@@ -8,7 +8,7 @@ The empty mapping file template can be found here [mapping file template](../blo
 ### Content 
 
 The mapping file provide all the concepts from the ontology. The ontology schema is as following: 
-[[../blob/master/docs/ontology/schema.png|alt=octocat]]
+[[https://github.com/UtrechtUniversity/summer-fair/blob/master/docs/ontology/schema.png|alt=octocat]]
 
 
 
