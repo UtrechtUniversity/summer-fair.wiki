@@ -1,5 +1,16 @@
 # Introduction
+## Transmission parameters
+- What are transmission parameters?
+- Why would you want to know these?
+- Some other terminology (i.e. Final Size & time series)
+- What data are used?
 
+## Procedure to estimate transmission parameters
+- Decide what animals are infected or recovered
+- Final size distribution
+- Time series
+
+## Use of the[Infection Transmission Ontology](https://bioportal.bioontology.org/ontologies/INFECTION_TRANS)
 The use of the ontology is flexible and researchers can write their own analyses scripts or algorithms. Nevertheless the SUMMERFAIR project also provides a set of predefined (but adaptable) algorithms. The algorithms are divided into local algorithms run locally with the data owner producing aggregated measures, and a global algorithm which is a meta-analysis. 
 The local algorithms exist of 
 1. data manipulation rules to transform queried data such that transmission parameters can be substracted (for example interpretation of positive and negative samples to obtain numbers of susceptible, infectious, recovered and cases). 
