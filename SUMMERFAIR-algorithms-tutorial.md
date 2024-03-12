@@ -38,8 +38,8 @@ The local algorithms exist of
 
 # Local Algorithm
 In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. This is coded in R and you will need R-scripts in the folder `./src/R`. We will use two data sets that are in RDS format.
-* [`DataE.RDS`](../blob/data/dataE.RDS)
-*  
+* [`DataE.RDS`](https://github.com/UtrechtUniversity/summer-fair/blob/0e5492b2c5beff9350f43e96ec34c8801a5a5520/data/dataE.RDS)
+* [`DataF.RDS`](https://github.com/UtrechtUniversity/summer-fair/blob/0e5492b2c5beff9350f43e96ec34c8801a5a5520/data/dataF.RDS) 
 
 The R-script [`TutorialAlgorithmDocker.R`](../blob/master/src/R/TutorialAlgorithmDocker.R) contains a full example in which the local algorithm is used on two data sets and combined using a meta-analysis. The script is adapted to be run in Docker container, do not try to run it in Rstudio. In case you would like to run the script in Rstudio, analyze each step of algorithm and check environmental variables, then use [`TutorialAlgorithms.R`](../blob/master/src/R/TutorialAlgorithms.R).
 
