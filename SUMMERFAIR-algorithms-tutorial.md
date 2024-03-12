@@ -1,25 +1,42 @@
 # Introduction
 ## Transmission parameters
-- What are transmission parameters?
-- Why would you want to know these?
-- Some other terminology (i.e. Final Size & time series)
-- What data are used?
+In infectious disease epidemiology, transmission parameters are those parameters that quantify the spread of an infectious disease between hosts. The most important parameters are:
+-Transmission coefficient (\beta) which is the number of new infections produced by one infectious individual per unit of time.
+-Reproduction number (_R_) which determines the number of new infections produced by one infectious individual during its entire infectious period.
+-Infectious period (Tinf) which is the time during which a host is able to transmit the infection
+-Generation time (Tg) is the average time between a host becomes infectious and producing new infectious individuals.
+
+The importance of these values lies in the planning of control and mitigation of epidemics as well as in understanding the infection dynamics of diseases. 
+Estimation of these parameters can be done either by the final size, which is the number of hosts that contracted the infection during the entire duration of an epidemic or with time series data in which the infection status of hosts is recorded at several time points. 
 
 ## Procedure to estimate transmission parameters
-- Decide what animals are infected or recovered
+In SUMMERFAIR methods we distinguish between local algorithms and combination by meta-analysis. A local algorithm provides an estimate based on data of individual hosts. The combination is based on the aggregated output of local algorithms. 
+
+The overall procedure for estimating transmission parameters has the following steps:
+### Infection status of host
+The decision on the infection status of a host is not as black and white as it might seem at first glance. This requires input from domain experts and often requires sensitivity analysis of assumptions made in this step. The SUMMERFAIR algorithms allow for flexibility in this step. 
+Build in are methods that allow:
+1. Defining the number of consecutive days a host is positive or negative before a state change (e.g. susceptible to infected) is made. 
+2. Combining information from different data sets (e.g. swaps from different parts of the body).
+3. Use of a cut-off value (e.g. CT-values)
+Option 3 is of course only applicable if the data provide measurements. In some data sets the researchers have simply scored the hosts as being positive or negative.  
+
+### Estimation method
+
 - Final size distribution
 - Time series
+
+### Combination of estimates
 - Local estimation 
 - Combine estimations
 
 ## Use of the [Infection Transmission Ontology](https://bioportal.bioontology.org/ontologies/INFECTION_TRANS)
 The use of the ontology is flexible and researchers can write their own analyses scripts or algorithms. Nevertheless the SUMMERFAIR project also provides a set of predefined (but adaptable) algorithms. The algorithms are divided into local algorithms run locally with the data owner producing aggregated measures, and a global algorithm which is a meta-analysis. 
 The local algorithms exist of 
-1. data manipulation rules to transform queried data such that transmission parameters can be substracted (for example interpretation of positive and negative samples to obtain numbers of susceptible, infectious, recovered and cases). 
+1. data interpretation rules to transform queried data such that transmission parameters can be substracted (for example interpretation of positive and negative samples to obtain numbers of susceptible, infectious, recovered and cases). 
 2. an estimation procedure (for example a glm) 
 
 # Local Algorithm
-
 In this tutorial we will use an algorithm which transforms the queried data such that it can be used in a generalized linear model to estimate the transmission coefficient. This is coded in R and you will need R-scripts in the folder `./src/R`. 
 
 The R-script [`TutorialAlgorithmDocker.R`](../blob/master/src/R/TutorialAlgorithmDocker.R) contains a full example in which the local algorithm is used on two data sets and combined using a meta-analysis. The script is adapted to be run in Docker container, do not try to run it in Rstudio. In case you would like to run the script in Rstudio, analyze each step of algorithm and check environmental variables, then use [`TutorialAlgorithms.R`](../blob/master/src/R/TutorialAlgorithms.R).
